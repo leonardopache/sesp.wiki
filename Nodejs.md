@@ -6,6 +6,7 @@
 
 
 ### <ins>Rest API</ins>  
+________
 ##### #rest-api
 
 ##### Libraries used
@@ -120,27 +121,30 @@ npm i mongoose
 ```sh
 curl -d '{"title":"Todo1", "description":"My first TODO", "status": "PENDING"}' -H "Content-Type: application/json" -X POST http://localhost:3005/todos
 ```
+
 - Retrieve all TODO's
 ```sh
 curl http://localhost:3005/todos/
 ```
+
 - Retrieve single TODO
 ```sh
 curl http://localhost:3005/todos/_id
 ```
+
 - Update one TODO (PUT)
 ```sh
 curl -d '{"status": "DONE"}' -H "Content-Type: application/json" -X PUT http://localhost:3005/todos/_id
 ```
+
 - Delete TODO
 ```sh
 curl -X DELETE http://localhost:3005/todos/_id
 ```
 
 
-
-
 ### <ins>Websocket API</ins>
+______
 ##### #websocket-api
 
 ##### libraries used
@@ -156,6 +160,7 @@ npm i axios
 ##### Examples
 
 ### <ins>gRPC API</ins>
+____
 ##### #grpc-api
 
 ##### libraries used
@@ -171,6 +176,7 @@ npm i axios
 ##### Examples
 
 ### <ins>oauth/JWT API Security</ins>
+___
 ##### #oauth-security
 
 ##### libraries used
@@ -188,6 +194,7 @@ npm i axios
 ##### Examples
 
 ### <ins>Useful commands</ins>
+____
 
 ```sh
 #init project
