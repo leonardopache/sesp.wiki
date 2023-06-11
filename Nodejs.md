@@ -3,6 +3,7 @@
 > - [ ] [Websocket API](#websocket-api)
 > - [ ] [gRPC API](#grpc-api)
 > - [ ] [Oauth/JWT API security](#oauth-security)
+> - [ ] [Useful Commands](#commands)
 
 
 ### <ins>Rest API</ins>  
@@ -16,14 +17,16 @@ npm i body-parser
 npm i mongoose 
 ```
 
-##### Code repo
-- https://github.com/leonardopache/java-script/tree/main/nodejs/todo-list-api
-
 ##### _Knowledge sharing_  
+REST API Definition: 
+	
+Protocolo:
+	
+
 ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/Pasted%20image%2020230604170652.png)
 
-##### API definition
-###### Todo-list
+##### API Implementation
+###### Todo-list [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/todo-list-api)
 	API for management of Todo's
 		 Version: 1.0.0
 	/todos
@@ -116,49 +119,90 @@ npm i mongoose
 }
 ```
 
-##### Examples
+Examples to call:
 - Create TODO
-```sh
-curl -d '{"title":"Todo1", "description":"My first TODO", "status": "PENDING"}' -H "Content-Type: application/json" -X POST http://localhost:3005/todos
-```
+	`curl -d '{"title":"Todo1", "description":"My first TODO", "status": "PENDING"}' -H "Content-Type: application/json" -X POST http://localhost:3005/todos`
 
 - Retrieve all TODO's
-```sh
-curl http://localhost:3005/todos/
-```
+	`curl http://localhost:3005/todos/`
 
 - Retrieve single TODO
-```sh
-curl http://localhost:3005/todos/_id
-```
+	`curl http://localhost:3005/todos/_id`
 
 - Update one TODO (PUT)
-```sh
-curl -d '{"status": "DONE"}' -H "Content-Type: application/json" -X PUT http://localhost:3005/todos/_id
-```
+	`curl -d '{"status": "DONE"}' -H "Content-Type: application/json" -X PUT http://localhost:3005/todos/_id`
 
 - Delete TODO
-```sh
-curl -X DELETE http://localhost:3005/todos/_id
-```
+	`curl -X DELETE http://localhost:3005/todos/_id`
 
 
+_____
 ### <ins>Websocket API</ins>
 ______
 ##### #websocket-api
 
 ##### libraries used
 ```sh
-npm i axios
+npm i express
+npm i ws
+
 ```
 
-##### Code repo
-- http://github.com/leonardopache
-
 ##### _Knowledge sharing_  
-##### API definition
-##### Examples
+Websocket:
 
+> Websocket it's a protocol that provide *Full duplex and async* communication between client/server over TCP/IP.
+
+```mermaid
+%% Websocket sequence diagram
+sequenceDiagram
+	alt	call upgrade policy
+    client->>server: Client call ws://mywebsocket.com/chat
+    server->>client: HTTP 101 response
+    end
+    alt bidierctional messages
+    server->>client: send data 1
+    server->>client: send data 2
+    client->>server: send msg
+    end
+    alt	server close channel
+    server->>client: close
+    client->>server: close response
+    end
+```
+
+	Events:
+		- Open
+		- Message
+		- Error
+		- Ping/Pong
+		- Close
+	Methods:
+		- Send
+		- Close
+	Attributes:
+		- readyState
+		- bufferedAmount
+		- protocol
+
+	Communication:
+	- Client start communication sending HTTP request (Upgrade)
+	- Server HTTP 101 Response
+	- Bidirectional Websocket message allowed for undeterminated time or until the server close Connection
+	
+	Benefits:
+	- Reduce workload on server operations, good for real-time stream. 
+	- Faster communication in both sides
+	- Can transfer big amount of data in multiples messages.
+
+##### API Implementation
+- echo-msg
+	How to call
+- stock-server
+- websocket-chat
+- stomp-stock
+
+_____
 ### <ins>gRPC API</ins>
 ____
 ##### #grpc-api
@@ -175,7 +219,8 @@ npm i axios
 ##### API definition
 ##### Examples
 
-### <ins>oauth/JWT API Security</ins>
+____
+### <ins>API Security oauth/JWT </ins>
 ___
 ##### #oauth-security
 
@@ -193,9 +238,12 @@ npm i axios
 
 ##### Examples
 
+_____
 ### <ins>Useful commands</ins>
 ____
+##### #commands 
 
+Create node project
 ```sh
 #init project
 npm init 
