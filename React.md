@@ -1,15 +1,14 @@
 > [!NOTE] PoC for React framework 
-> - [ ] [CSS Architecture](#css-architecture)
-> - [ ] [Modular Architecture](#modular-architecture)
-> - [ ] [Micro FE's](#micro-fes)
-> - [ ] [SSR Server Side Rendered application](#ssr-react)
+> - [x] [CSS Architecture](#css-architecture)
+> - [x] [Modular Architecture](#modular-architecture)
+> - [x] [Micro FE's](#micro-fes)
+> - [x] [SSR Server Side Rendered application](#ssr-react)
 > - [ ] [Serverless Computing](#serveless-react)
 > - [ ] [Progressive Web Apps (PWA) application](#pwa-app)
 > - [ ] [Web Assembly](#web-assemply-app)
 > - [ ] [Security](#fe-security)
 > - [ ] [SPA - Single Page Application](#spa-react)
 > - [ ] [Useful commands](#commands)
-
 
 
 ### <ins>CSS Architecture</ins>  
@@ -125,48 +124,59 @@ ________
 	```
 
 - Flux
+	- Flux is a pattern for managing how data flows through a React application.
 	```mermaid
 	graph LR 
-		id1([ACTION]) -->
-		id2([REDUCER]) -->
-		id3[(STORE)] -->
-		id4([UI]) --> id1
+	id1([ACTION]) -->
+	id2([REDUCER]) -->
+	id3[(STORE)] -->
+	id4([UI]) --> id1
 	```
 	
 	**Action**: Property type needed to describe ***what*** is happening, content sent from application to store.
 	```js
-	const SET_USER = 'SET_USER'
+	const SET_USER = 'SET_USER';
 	const setUser = user => ({
 		type: SET_USER,
 		payload: user,
-	})
+	});
 	```
 	**Reducer**: Describe ***how*** the data is changed and transform. Receive an action as argument and usually are pure functions. 
 	```js
 	import { SET_USER } from '../actions';
+	
 	function user(state = {}, action ) {
 		switch (action.type) {
 			case SET_USER:
 				return {
-					... state, 
-					user: action.payload
-				}
-			default: 
-				return state
-		}
-	}
+					...state,
+					user: action.payload,
+				};
+			default:
+				return state;
+			}
+	};
 	```
-	**Store**: Storage for all application states (single store per application) and it's updated by dispatchers.
-
-
-
-##### API Implementationid1((Some text))
+	**Store**: Storage for all application states (single store per application) and it's updated by dispatchers. *Single-source of truth*.
+ 
+ Redux:
+	 It's inspired in Flux pattern, not pure flux implementation, but provide the general principles of flux data update in different way.
+	 Redux doesn't use dispatcher, use pure functions and the 3 principles of redux is:
+		- Single source of truth - The global state of application is stored in an object tree within a single store;
+		- State is ready-only property - The only way to change the state is to emit an action;
+		- Changes are made with pure functions - To specify how the state tree is transformed by actions;
+ 
+##### Implementation
 
 ###### Movie list app with redux [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/sample-movie-modular)
-
 Examples to call:
 - run from root project folder `yarn install && yarn start`
 - open browser  [http://localhost:3000](http://localhost:3000/)
+
+###### E-learning application (Final Project - Master Fullstack Engineering)  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/e-learning_platform-main)
+Examples to call:
+- look into `CONTRIBUTING.md` file. 
+
 _____
 
 ### <ins>Micro FE's</ins>  
@@ -175,10 +185,19 @@ ________
 
 ##### Libraries used
 ```sh
-
 ```
 
-##### _Knowledge sharing_  
+##### _Knowledge sharing_
+
+>*''In short, micro frontends are all about slicing up big and scary things into smaller, more manageable pieces, and then being explicit about the dependencies between them. Our technology choices, our codebases, our teams, and our release processes should all be able to operate and evolve independently of each other, without excessive coordination.''*
+> [Article about Micro FE's from Martin Fowler](https://martinfowler.com/articles/micro-frontends.html)
+
+Benefits:
+	- Incremental upgrades
+	- Simple, decoupled codebases
+	- Independent deployment
+	- Autonomous teams
+
 - Implementation with npm build project
     ```jsx
     {
@@ -219,7 +238,7 @@ ________
 
 - Integration with web components
     ```jsx
-    **// /Package configuration**
+    // /Package configuration**
     {
      "name": "@my-project/web-components",
      "version": "1.0.0",
@@ -232,7 +251,7 @@ ________
     ```
 
     ```jsx
-    **// /about page**
+    // /about page**
     <div id="container">
      <about-micro-frontend></about-micro-frontend>
     </div>
@@ -256,30 +275,80 @@ ________
 
 ##### API Implementation
 ###### Micro FE - Iframes [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-iframes)
+ 
+ Sample where one application `satellite` listen one message action from iframe `fragment-1` or `fragment-2`.
+ 
+ Libraries used
+```sh
+iframe-message-proxy
 
-Examples to call:
-- 
-###### Micro FE - Functions [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-iframes)
+# devDependencies
+html-webpack-plugin
+webpack
+webpack-cli
+webpack-dev-server
+```
 
+How to install / run / call:
+- Read `README.md` file in root folder
+- Open browser at `http://localhost:8000`
+
+###### Micro FE - Functions [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-functions)
+Complete description of this sample application [here](https://martinfowler.com/articles/micro-frontends.html#TheExampleInDetail)
 Examples to call:
-- 
+- Read `README.md` file in root folder
+- Open browser at `http://localhost:3000`
 _____
 ### <ins>SSR Server Side Rendered application</ins>  
 ________
 ##### #ssr-react
 
-##### Libraries used
-```sh
+##### _Knowledge sharing_  
+ Server side renderization of pages, 
+
+Benefits:
+	SEO
+	Performance and Time To Interactive (TTI)
+
+NEXT.JS (SSR React)
+ Routes system is based on folder structure (pages folder)
+ ```sh 
+ pages/
+   |--- about.js
+   |--- contact.js
+   |___ index.js
+
+ pages/
+   |--- post/
+      |--- [postId].js
+      |___ [id]
+         |___ [commentId].js
+
+
+# translated internaly by the framework in routes
+curl my-app:8080/about
+curl my-app:8080/post/123
+curl my-app:8080/post/123/456
 
 ```
+ API convention for routes also based on folder structure (pages/api )
+  ```sh 
+ pages/api/
+   |___ posts.js
+   
+# translated internaly by the framework in routes
+curl my-app:8080/api/posts
+```
 
-##### _Knowledge sharing_  
+Others: nest / nuxtjs / Gatsby
 
 ##### API Implementation
-###### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
+###### Nextjs Sample [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/next-sample-ssr)
 
 Examples to call:
-- 
+- curl http://localhost:3000
+- http://localhost:3000/day
+- curl http://localhost:3000/api/posts
 _____
 ### <ins>Serverless Computing</ins>  
 ________
@@ -291,9 +360,20 @@ ________
 ```
 
 ##### _Knowledge sharing_  
+	[DEFINITION]
+
+Use cases:
+
+Benefits:
+
+Providers of serveless computing
+- AWS - Lambda
+- Azure - Functions
+- GCP - Cloud Functions
+- Netlify - Functions 
 
 ##### API Implementation
-###### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
+###### [ WIP ]  [Code-repo](https://github.com/leonardopache/java-script)
 
 Examples to call:
 - 
@@ -372,7 +452,8 @@ _____
 ____
 ##### #commands 
 
-Create React app
+Create React app:
 ```sh
 ```
 
+Create Vue app:

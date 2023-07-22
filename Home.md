@@ -11,7 +11,7 @@ Welcome to the sesp wiki!
 		6. Python
 	4. Go
 	5. Native Images
-2. [System Design](System-Design.md)
+2. [System Design](System-Design)
 	1. Design System
 	2. Architectural Patterns
 	3. Design Principles
