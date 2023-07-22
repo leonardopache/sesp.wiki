@@ -1,6 +1,6 @@
 > [!NOTE] PoC for Nodejs acting as a backend API
-> - [ ] [Rest API](#rest-api) 
-> - [ ] [Websocket API](#websocket-api)
+> - [x] [Rest API](#rest-api) 
+> - [x] [Websocket API](#websocket-api)
 > - [ ] [gRPC API](#grpc-api)
 > - [ ] [Oauth/JWT API security](#oauth-security)
 > - [ ] [Useful Commands](#commands)
