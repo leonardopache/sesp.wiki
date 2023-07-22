@@ -1,0 +1,45 @@
+1. Design System
+	1. DDD
+	2. Creational
+	3. Structural
+	4. Behavioral
+	5. Concurrency
+	6. Ant-Patterns
+2. Architectural Patterns
+	1. Client/Server Multi-tier
+	2. . OO Patterns
+	3. Integration Patterns
+	4. SOA
+	5. Event-Driven
+	6. Micro Services
+	7. Big Data
+	8. Cloud Software-Defined
+	9. Microkernel
+	10. Hexagonal
+3. Design Principles
+	1. Coding Standards
+	2. Interactive Development
+	3. Pair Programming
+	4. Refactoring
+	5. SOLID
+	6. Clean Architecture
+4. Observability and Monitoring
+	1. Prometheus
+	2. Splunk
+	3. ELK
+	4. Grafana
+	5. Thanos
+	6. Telegraph
+	7. Loki
+	8. Promtail
+5. API / Integration
+	1. API Design Patterns
+	2. OpenAPI/Swagger
+6. WEB vs Mobile
+7. Data design
+8. Security
+	1. OpenID
+	2. Authorization/Authentication
+	3. Oauth
+9. App/ Solution/ Enterprise Arch.
+10. Quality

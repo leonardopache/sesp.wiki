@@ -11,3 +11,31 @@ Welcome to the sesp wiki!
 		6. Python
 	4. Go
 	5. Native Images
+2. [System Design](System-Design.md)
+	1. Design System
+	2. Architectural Patterns
+	3. Design Principles
+	4. Observability and Monitoring
+	5. API / Integration
+	6. WEB vs Mobile
+	7. Data design
+	8. Security
+	9. App/ Solution/ Enterprise Arch.
+	10. Quality
+13. Cloud
+	1. AWS
+	2. GCP
+	3. CloudFoundry
+	4. STACKIT
+	5. Containers
+	6. ARM
+20. Data
+	1. SQL
+	2. NoSQL
+	3. Caching
+	4. Time Series
+21. Other skills
+	1. Agile
+	2. Leadership
+	3. Technical Decision
+	4. Business
