@@ -12,12 +12,12 @@ dependencies needed
 ```
 
 ##### _Knowledge sharing_  
-Definition: 
-	
-##### PoC Implementation
-###### Todo-list [Code-repo](https://github.com/leonardopache/)
+	[Definition] 
 
-Examples to execute/call:
+##### PoC Implementation
+###### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
 - Install 
 	`npm install`
 

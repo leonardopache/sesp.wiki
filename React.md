@@ -3,8 +3,8 @@
 > - [x] [Modular Architecture](#modular-architecture)
 > - [x] [Micro FE's](#micro-fes)
 > - [x] [SSR Server Side Rendered application](#ssr-react)
-> - [ ] [Serverless Computing](#serveless-react)
-> - [ ] [Progressive Web Apps (PWA) application](#pwa-app)
+> - [x] [Serverless Computing](#serveless-react)
+> - [x] [Progressive Web Apps (PWA) application](#pwa-app)
 > - [ ] [Web Assembly](#web-assemply-app)
 > - [ ] [Security](#fe-security)
 > - [ ] [SPA - Single Page Application](#spa-react)
@@ -304,7 +304,7 @@ ________
 ##### #ssr-react
 
 ##### _Knowledge sharing_  
- Server side renderization of pages, 
+ Server side renderization of pages.
 
 Benefits:
 	SEO
@@ -313,33 +313,33 @@ Benefits:
 NEXT.JS (SSR React)
  Routes system is based on folder structure (pages folder)
  ```sh 
- pages/
-   |--- about.js
-   |--- contact.js
-   |___ index.js
-
- pages/
-   |--- post/
-      |--- [postId].js
-      |___ [id]
-         |___ [commentId].js
-
-
-# translated internaly by the framework in routes
-curl my-app:8080/about
-curl my-app:8080/post/123
-curl my-app:8080/post/123/456
-
-```
- API convention for routes also based on folder structure (pages/api )
-  ```sh 
- pages/api/
-   |___ posts.js
-   
-# translated internaly by the framework in routes
-curl my-app:8080/api/posts
-```
-
+	 pages/
+	   |--- about.js
+	   |--- contact.js
+	   |___ index.js
+	
+	 pages/
+	   |--- post/
+		  |--- [postId].js
+		  |___ [id]
+			 |___ [commentId].js
+	
+	
+	# translated internaly by the framework in routes
+	curl my-app:8080/about
+	curl my-app:8080/post/123
+	curl my-app:8080/post/123/456
+	 ```
+ API convention for routes also based on folder structure (pages/api)
+ ```sh 
+	pages/api/
+	   |___ posts.js
+	   
+	# translated internaly by the framework in routes
+	curl my-app:8080/api/posts
+	```
+ .
+ 
 Others: nest / nuxtjs / Gatsby
 
 ##### API Implementation
@@ -347,7 +347,7 @@ Others: nest / nuxtjs / Gatsby
 
 Examples to call:
 - curl http://localhost:3000
-- http://localhost:3000/day
+- cuthttp://localhost:3000/day
 - curl http://localhost:3000/api/posts
 _____
 ### <ins>Serverless Computing</ins>  
@@ -356,17 +356,24 @@ ________
 
 ##### Libraries used
 ```sh
-
 ```
 
 ##### _Knowledge sharing_  
-	[DEFINITION]
+	Possibility to execute function without the necessity of a server configured and running. At the end, a server will be available to execute the function but after the execution the server is shutdown. Imagine that every time that a function is called the provider is resmponsable of start the server, run the funtion and shutdow. 
 
 Use cases:
+- Serverless-side rendering, [link of sample](https://aws.amazon.com/blogs/compute/building-server-side-rendering-for-react-in-aws-lambda/)
+- Web applications and API
+- Real time streaming 
+- Backend of IoT
 
 Benefits:
+- Reduce the cost because it is based on server execution.
+- Supported by several program languages.
+- Can be scalable as it's needed.
 
-Providers of serveless computing
+
+Providers of serverless computing
 - AWS - Lambda
 - Azure - Functions
 - GCP - Cloud Functions
@@ -384,16 +391,38 @@ ________
 
 ##### Libraries used
 ```sh
-
 ```
 
 ##### _Knowledge sharing_  
+	The intention of provide a stable experience as a native-like application in web application.
+
+ **App Shell**: The minimal structure of HTML, CSS and JS for a Progressive Web Application, building fast, responsible and reliable web application. Native-like experience regardless of network conditions os device capabilities. 
+
+	- Service Worker API: proxy betwween application and server
+	- Cache API: storage app static file 
+	- Fetch: HTTP call to the server / Service worker
+	- Push Notifications: allow user interactions
+	- Indexed DB: browser data structured
+  
+Use cases:
+- Provide fast and reliable Web application
+
+Benefits: [link](https://web.dev/progressive-web-apps/)
+- Capable: 
+- Reliable:
+- Installable:
 
 ##### API Implementation
-###### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
+###### [ WIP ]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/pwa-example)
 
-Examples to call:
-- 
+Examples to install / run / call:
+- to run http-server in the root app folder  `npx http-server .` or `npm install http-server -g && http-server` [link](https://github.com/http-party/http-server)
+- go to `http://localhost:8080/` 
+- open Inspect mode of the browser, tab Application and looking for Service Workers. Turn offline and refresh the index page to see the custom page for offline. 
+
+######  [Google sample of PWA](https://developers.google.com/codelabs/pwa-training/pwa03--going-offline#0)
+ - Follow the document to run and play with the application PWA
+
 _____
 ### <ins>Web Assembly</ins>  
 ________
@@ -418,16 +447,23 @@ ________
 
 ##### Libraries used
 ```sh
-
 ```
 
 ##### _Knowledge sharing_  
+ [OWASP](https://owasp.org/www-project-top-ten/) (Open Web Application Security Project)
+
+Tools for development:
+- Horusec: VScode extension
+- npm audit:
+- Verdaccio: 
+
+Tools to monitoring and logging (real time monitoring)
+- New Relic
+- Sentry
 
 ##### API Implementation
-###### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
+###### [N.A.] 
 
-Examples to call:
-- 
 _____
 ### <ins>SPA - Single Page Application</ins>  
 ________
@@ -457,3 +493,5 @@ Create React app:
 ```
 
 Create Vue app:
+```sh
+```
