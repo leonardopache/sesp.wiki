@@ -4,18 +4,19 @@
 	3. Structural
 	4. Behavioral
 	5. Concurrency
-	6. Ant-Patterns
+	6. Anti-Patterns
 2. Architectural Patterns
 	1. Client/Server Multi-tier
 	2. . OO Patterns
 	3. Integration Patterns
 	4. SOA
 	5. Event-Driven
-	6. Micro Services
-	7. Big Data
-	8. Cloud Software-Defined
-	9. Microkernel
-	10. Hexagonal
+	6. Serverless
+	7. Micro Services
+	8. Big Data
+	9. Cloud Software-Defined
+	10. Microkernel
+	11. Hexagonal
 3. Design Principles
 	1. Coding Standards
 	2. Interactive Development

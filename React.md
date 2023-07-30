@@ -469,19 +469,46 @@ _____
 ________
 ##### #spa-react
 
-##### Libraries used
-```sh
+##### _Knowledge sharing_ 
+ SPA - [Single Page Applications](https://www.digitalclaritygroup.com/single-page-application-make-sense/) `A single page application, in the simplist of definition, is when a web page is built, well, as a single page.`
+ The principle behind the SPA's is create a structure and the navigation of this page represent only the change of the content, not all the page is re-load at every click. After the render of first page, all successive clicks will change only a segment of this page, (the page is structured as a components). 
+  ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/spa-vs-webapp.jpeg)
+ Advantages
+    - More responsive, fluid user experience (after the initial page load).
+    - Ability to use existing APIs.
+    - Simpler development = faster go to market.
+    - Enables offline access to content.
+    - SPAs are easy to debug (with Chrome).
+    - It’s easier to make a mobile application.
+    - SPA can cache any local storage effectively.
+    - SPA separates UI and data.
 
-```
+ Disadvantages
+	- The speed of initial load can be slower than a site using a multi-page application (MPA) build.
+	- Negative impact on SEO because pages are rended in the browser, and search engines prefer server-generated pages.
+	- Some anomalies with going back to previous views/pages (back button).
+	- Memory leaks can appear during long periods between page reloading.
 
-##### _Knowledge sharing_  
+ When to use
+ - Frequently navigated pages;
+ - More similarities than differences among pages;
+ - Performance-critical pages;
 
 ##### API Implementation
 ###### dbmovies app [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/spa-dbmovie-sample)
+ ##### Libraries used
+```sh
+npm i axios styled-components 
+```
 
-Examples to call:
-- from app root folder run `npm start`
-- open browser  [http://localhost:3000](http://localhost:3000/)
+ How to Install/Run
+ ```sh
+ // Create file .env based on the template (.env-template)
+ npm i && npm run start
+ ```
+ How to call
+  Browser http://localhost:3000/
+
 _____
 
 ### <ins>Useful commands</ins>

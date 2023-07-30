@@ -26,7 +26,7 @@ Protocolo:
 ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/Pasted%20image%2020230604170652.png)
 
 ##### API Implementation
-###### Todo-list [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/todo-list-api)
+###### Todo-list [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/rest-api/todo-list-api)
 	API for management of Todo's
 		 Version: 1.0.0
 	/todos
@@ -196,11 +196,46 @@ sequenceDiagram
 	- Can transfer big amount of data in multiples messages.
 
 ##### API Implementation
-- echo-msg
-	How to call
-- stock-server
-- websocket-chat
-- stomp-stock
+- ###### echo-msg [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
+- ###### stock-server [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
+- ###### websocket-chat [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
+- ###### stomp-stock [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
 
 _____
 ### <ins>gRPC API</ins>
