@@ -6,7 +6,7 @@
 	5. Concurrency
 	6. Anti-Patterns
 2. [Architectural Patterns](Architectural-Patterns)
-	1. Quality attributes / Architecture characteristics
+	1. [Quality attributes / Architecture characteristics](Architectural-Patterns#quality-attributes)
 	2. Client/Server Multi-tier
 	3. . OO Patterns
 	4. Integration Patterns
