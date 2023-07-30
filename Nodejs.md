@@ -1,23 +1,23 @@
 > [!NOTE] PoC for Nodejs acting as a backend API
-> - [x] [Rest API](#rest-api) 
-> - [x] [Websocket API](#websocket-api)
-> - [ ] [gRPC API](#grpc-api)
-> - [ ] [Oauth/JWT API security](#oauth-security)
-> - [ ] [Useful Commands](#commands)
+> - [Rest API](#rest-api) 
+> - [Websocket API](#websocket-api)
+> - [WIP] [gRPC API](#grpc-api)
+> - [WIP] [Oauth/JWT API security](#oauth-security)
+> - [Useful Commands](#commands)
 
 
 ### <ins>Rest API</ins>  
 ________
 ##### #rest-api
 
-##### Libraries used
+#### Libraries used
 ```sh
 npm i express --save
 npm i body-parser 
 npm i mongoose 
 ```
 
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 REST API Definition: 
 	
 Protocolo:
@@ -25,8 +25,8 @@ Protocolo:
 
 ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/Pasted%20image%2020230604170652.png)
 
-##### API Implementation
-###### Todo-list [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/rest-api/todo-list-api)
+#### API Implementation
+##### Todo-list [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/rest-api/todo-list-api)
 	API for management of Todo's
 		 Version: 1.0.0
 	/todos
@@ -141,14 +141,12 @@ _____
 ______
 ##### #websocket-api
 
-##### libraries used
+#### libraries used
 ```sh
 npm i express
 npm i ws
-
 ```
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 Websocket:
 
 > Websocket it's a protocol that provide *Full duplex and async* communication between client/server over TCP/IP.
@@ -195,8 +193,8 @@ sequenceDiagram
 	- Faster communication in both sides
 	- Can transfer big amount of data in multiples messages.
 
-##### API Implementation
-- ###### echo-msg [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+#### API Implementation
+- ##### echo-msg [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:
  ```
  ```
@@ -206,7 +204,7 @@ sequenceDiagram
  How to call
  ```
  ```
-- ###### stock-server [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+- ##### stock-server [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:
  ```
  ```
@@ -216,7 +214,7 @@ sequenceDiagram
  How to call
  ```
  ```
-- ###### websocket-chat [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+- ##### websocket-chat [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:
  ```
  ```
@@ -226,7 +224,7 @@ sequenceDiagram
  How to call
  ```
  ```
-- ###### stomp-stock [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+- ##### stomp-stock [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:
  ```
  ```
@@ -242,42 +240,54 @@ _____
 ____
 ##### #grpc-api
 
-##### libraries used
+#### libraries used
 ```sh
-npm i axios
+npm i 
 ```
 
-##### Code repo
-- http://github.com/leonardopache
-
-##### _Knowledge sharing_  
-##### API definition
-##### Examples
+#### _Knowledge sharing_  
+#### API Implementation
+##### [WIP]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
 
 ____
 ### <ins>API Security oauth/JWT </ins>
 ___
 ##### #oauth-security
 
-##### libraries used
+#### libraries used
 ```sh
 npm i axios
 ```
 
-##### Code repo
-- http://github.com/leonardopache
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 ##### JWT (Jason Web Token)
-##### API definition
+#### API definition
+##### [WIP]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
+ Libraries:
+ ```
+ ```
+ How to Install/Run
+ ```
+ ```
+ How to call
+ ```
+ ```
 
-##### Examples
 
 _____
 ### <ins>Useful commands</ins>
 ____
 ##### #commands 
-
+#### -
 Create node project
 ```sh
 #init project
