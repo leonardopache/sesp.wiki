@@ -1,0 +1,302 @@
+> [!NOTE] short description and summary 
+> - [Quality attributes](#quality-attributes)
+> - [WIP] [Client/Server Multi-tier](#multi-tier)
+> - [WIP] [Micro-kernel](#micro-kernel)
+> - [WIP] [SOA](#soa)
+> - [WIP] [Microservices](#microservices)
+> - [WIP] [Integration patterns](#integration-patterns)
+> - [WIP] [Event-Driven](#event-driven)
+> - [WIP] [Serverless](#serverless)
+> - [WIP] [Big Data](#big-data)
+> - [WIP] [Cloud software-defined](#cloud)
+> - [WIP] [Hexagonal](#hexagonal)
+> - [WIP] [OO Patterns](#oo-patterns)
+> - [Useful information](#commands)
+
+### <ins>Quality attributes / Architectural characteristics</ins>  
+________
+##### #quality-attributes
+
+#### _Knowledge sharing_  
+> A Software architecture is the set of design decisions which, if made incorrectly, may cause your project to be cancelled.” (ROZANSKI; WOODS, 2011)
+
+==Architecture is a set of Structures==: 
+ - **Component-and-connectors structures (C&C):** describe how the runtime elements have behavior (component) and interaction (connectors). Components can be services, clients, servers, etc and connectors are the way of communication such as call return, pipes, process synchronization, etc.
+ 
+  C&C helps to answer questions like:
+   - What are the major executing components and how do they interact at runtime?
+   - What are the major shared data stores?
+   - Which parts of the system are replicated?
+   - How does data progress through the system?
+   - Which parts of the system can run in parallel?
+   - Can the system’s structure change as it executes and, if so, how?
+  
+  Useful C&C structures:
+   - Service structure: units are services that interoperate through coordination mechanism, such as messages. Help engineer a system composed of components that may have been developed independently of each other.
+   - Concurrency structure: allows the architect to determine opportunities for parallelism and the locations where resource contention may occur
+
+ - **Module structures:** partition systems into implementation units, showing how a system is structured as set of code. Modules represent specific computational responsibility and it's the base of program team assignment. Modules are like classes, packages, layers, etc. Relations between modules follow the UML notation (uses, generalization (is a), and  is part of).
+ 
+  Modules helps to answer questions like:
+   - What is the primary functional responsibility assigned to each module?
+   - What other software elements is a module allowed to use?
+   - What other software does it actually use and depend on?
+   - What modules are related to other modules by generalization or specialization (i.e., inheritance) relationships? 
+
+  Useful Module structures
+   - Decomposition structure: modules that are related to each other by the “is-a-submodule-of” relation.
+   - Uses structure: units are related by the uses relation. One unit of software uses another if the correctness of the first requires the presence of a correctly functioning version of the second.
+   - Layer structure: modules are layers and it's an abstraction that provide a set of services.
+   - Class (or generalization) structure: modules are classes, and they are related through an “inherits-from” or “is-an-instance-of” relation.
+   - Data model: describes the static information structure in terms of data entities and their relations.
+
+ - **Allocation structure:** mapping from software structures to the system's non-software structure such as organization, development, test and execution environments. 
+ 
+  Allocation helps to answer questions like:
+   - Which processor(s) does each software element execute on?
+   - In which directories or files is each element stored during development, testing, and system building?
+   - What is the assignment of each software element to development teams?
+
+  Useful allocation structures
+   - Deployment structure: shows how software is assigned to hardware processing and communication elements.
+   - Implementation structure: shows how software elements are mapped to the file structures in the system’s development, integration, test, or configuration control environments.
+   - Work assignment structure: assigns responsibility for implementing and integrating the modules to the teams that will carry out these tasks
+
+==Quality attributes==:
+ The architectural attributes, or the "ilities" attributes that will drive the architecture decisions. 
+   It's a group of keys that will define and help the construction/evolution of the software.
+
+ Most commons attributes: [Complete List](https://en.wikipedia.org/wiki/List_of_system_quality_attributes)
+ - Usability
+ - Performance
+ - Security
+ - Reliability
+ - Extensibility
+ - Interoperability
+ - Maintainability
+
+________
+### <ins>Client/Server Multi-tier</ins>  
+________
+##### #multi-tier
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+________
+### <ins>Micro-kernel</ins>  
+________
+##### #micro-kernel
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+________
+### <ins>SOA</ins>  
+________
+##### #soa
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Microservices</ins>  
+________
+##### #microservices
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Integration patterns</ins>  
+________
+##### #integration-patterns
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Event-Driven</ins>  
+________
+##### #event-driven
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Serverless</ins>  
+________
+##### #serverless
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Big Data</ins>  
+________
+##### #big-data
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Cloud software-defined</ins>  
+________
+##### #cloud
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>Hexagonal</ins>  
+________
+##### #hexagonal
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+### <ins>OO Patterns</ins>  
+________
+##### #oo-patterns
+
+#### Libraries used
+```sh
+dependencies needed
+```
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+Examples to install / run / call:
+- Install 
+	`npm install`
+
+_____
+
+### <ins>Useful commands</ins>
+
+##### #commands 
+

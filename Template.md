@@ -1,21 +1,21 @@
 > [!NOTE] short description and summary 
-> - [ ] [Label for link One](#link-one)
+> - [ ] [LabelOne](#linkone)
 > - [ ] [Useful information](#commands)
 
-### <ins>Link One</ins>  
+### <ins>LinkOne</ins>  
 ________
-##### #link-one
+##### #linkone
 
-##### Libraries used
+#### Libraries used
 ```sh
 dependencies needed
 ```
 
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 	[Definition] 
 
-##### PoC Implementation
-###### [WIP] [Code-repo](https://github.com/leonardopache/)
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
 
 Examples to install / run / call:
 - Install 
