@@ -456,10 +456,10 @@ ________
   - SPA separates UI and data.
 
  Disadvantages
-	- The speed of initial load can be slower than a site using a multi-page application (MPA) build.
-	- Negative impact on SEO because pages are rended in the browser, and search engines prefer server-generated pages.
-	- Some anomalies with going back to previous views/pages (back button).
-	- Memory leaks can appear during long periods between page reloading.
+ - The speed of initial load can be slower than a site using a multi-page application (MPA) build.
+ - Negative impact on SEO because pages are rended in the browser, and search engines prefer server-generated pages.
+ - Some anomalies with going back to previous views/pages (back button).
+ - Memory leaks can appear during long periods between page reloading.
 
  When to use
  - Frequently navigated pages;
