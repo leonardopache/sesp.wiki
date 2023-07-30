@@ -1,25 +1,21 @@
 > [!NOTE] PoC for React framework 
-> - [x] [CSS Architecture](#css-architecture)
-> - [x] [Modular Architecture](#modular-architecture)
-> - [x] [Micro FE's](#micro-fes)
-> - [x] [SSR Server Side Rendered application](#ssr-react)
-> - [x] [Serverless Computing](#serveless-react)
-> - [x] [Progressive Web Apps (PWA) application](#pwa-app)
-> - [ ] [Web Assembly](#web-assemply-app)
-> - [ ] [Security](#fe-security)
-> - [ ] [SPA - Single Page Application](#spa-react)
-> - [ ] [Useful commands](#commands)
+> - [CSS Architecture](#css-architecture)
+> - [Modular Architecture](#modular-architecture)
+> - [Micro FE's](#micro-fes)
+> - [SSR Server Side Rendered application](#ssr-react)
+> - [Serverless Computing](#serveless-react)
+> - [Progressive Web Apps (PWA) application](#pwa-app)
+> - [WIP] - [Web Assembly](#web-assemply-app)
+> - [WIP] - [Security](#fe-security)
+> - [SPA - Single Page Application](#spa-react)
+> - [Useful commands](#commands)
 
 
 ### <ins>CSS Architecture</ins>  
 ________
 ##### #css-architecture
 
-##### Libraries used
- ```sh
-```
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 - BEM: Block, Element & Modifier
 	- It's only a style guide, how to organize the css name and/or structure
 	
@@ -77,8 +73,8 @@ ________
 	- LESS
 	- Stylus
 
-##### API Implementation
-###### [not implemented]
+#### API Implementation
+ ##### [not implemented]
  
 _____
 
@@ -86,11 +82,7 @@ _____
 ________
 ##### #modular-architecture
 
-##### Libraries used
-```sh
-```
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 - Modular Architecture
 	- how to structure the application that can be not framework related, scalable and support application evolution 
 	
@@ -166,16 +158,16 @@ ________
 		- State is ready-only property - The only way to change the state is to emit an action;
 		- Changes are made with pure functions - To specify how the state tree is transformed by actions;
  
-##### Implementation
+#### Implementation
 
-###### Movie list app with redux [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/sample-movie-modular)
-Examples to call:
+##### Movie list app with redux [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/sample-movie-modular)
+ Examples to call:
 - run from root project folder `yarn install && yarn start`
 - open browser  [http://localhost:3000](http://localhost:3000/)
 
-###### E-learning application (Final Project - Master Fullstack Engineering)  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/e-learning_platform-main)
-Examples to call:
-- look into `CONTRIBUTING.md` file. 
+##### E-learning application (Final Project - Master Fullstack Engineering)  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/e-learning_platform-main)
+  Examples to call:
+  - look into `CONTRIBUTING.md` file. 
 
 _____
 
@@ -183,11 +175,7 @@ _____
 ________
 ##### #micro-fes
 
-##### Libraries used
-```sh
-```
-
-##### _Knowledge sharing_
+#### _Knowledge sharing_
 
 >*''In short, micro frontends are all about slicing up big and scary things into smaller, more manageable pieces, and then being explicit about the dependencies between them. Our technology choices, our codebases, our teams, and our release processes should all be able to operate and evolve independently of each other, without excessive coordination.''*
 > [Article about Micro FE's from Martin Fowler](https://martinfowler.com/articles/micro-frontends.html)
@@ -273,8 +261,8 @@ Benefits:
     </div>
     ```
 
-##### API Implementation
-###### Micro FE - Iframes [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-iframes)
+#### API Implementation
+##### Micro FE - Iframes [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-iframes)
  
  Sample where one application `satellite` listen one message action from iframe `fragment-1` or `fragment-2`.
  
@@ -293,7 +281,7 @@ How to install / run / call:
 - Read `README.md` file in root folder
 - Open browser at `http://localhost:8000`
 
-###### Micro FE - Functions [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-functions)
+##### Micro FE - Functions [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/microfront-with-functions)
 Complete description of this sample application [here](https://martinfowler.com/articles/micro-frontends.html#TheExampleInDetail)
 Examples to call:
 - Read `README.md` file in root folder
@@ -303,7 +291,7 @@ _____
 ________
 ##### #ssr-react
 
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
  Server side renderization of pages.
 
 Benefits:
@@ -312,7 +300,7 @@ Benefits:
 
 NEXT.JS (SSR React)
  Routes system is based on folder structure (pages folder)
- ```sh 
+```sh 
 	 pages/
 	   |--- about.js
 	   |--- contact.js
@@ -329,36 +317,33 @@ NEXT.JS (SSR React)
 	curl my-app:8080/about
 	curl my-app:8080/post/123
 	curl my-app:8080/post/123/456
-	 ```
+```
+ 
  API convention for routes also based on folder structure (pages/api)
- ```sh 
+```sh 
 	pages/api/
 	   |___ posts.js
 	   
 	# translated internaly by the framework in routes
 	curl my-app:8080/api/posts
-	```
- .
+```
  
 Others: nest / nuxtjs / Gatsby
 
-##### API Implementation
-###### Nextjs Sample [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/next-sample-ssr)
-
+#### API Implementation
+##### Nextjs Sample [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/next-sample-ssr)
 Examples to call:
 - curl http://localhost:3000
 - cuthttp://localhost:3000/day
 - curl http://localhost:3000/api/posts
+
 _____
 ### <ins>Serverless Computing</ins>  
 ________
 ##### #serveless-react
 
-##### Libraries used
-```sh
-```
 
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 	Possibility to execute function without the necessity of a server configured and running. At the end, a server will be available to execute the function but after the execution the server is shutdown. Imagine that every time that a function is called the provider is resmponsable of start the server, run the funtion and shutdow. 
 
 Use cases:
@@ -372,28 +357,22 @@ Benefits:
 - Supported by several program languages.
 - Can be scalable as it's needed.
 
-
 Providers of serverless computing
 - AWS - Lambda
 - Azure - Functions
 - GCP - Cloud Functions
 - Netlify - Functions 
 
-##### API Implementation
-###### [ WIP ]  [Code-repo](https://github.com/leonardopache/java-script)
-
+#### API Implementation
+##### [ WIP ]  [Code-repo](https://github.com/leonardopache/java-script)
 Examples to call:
-- 
+
 _____
 ### <ins>Progressive Web Apps (PWA) application</ins>  
 ________
 ##### #pwa-app
 
-##### Libraries used
-```sh
-```
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
 	The intention of provide a stable experience as a native-like application in web application.
 
  **App Shell**: The minimal structure of HTML, CSS and JS for a Progressive Web Application, building fast, responsible and reliable web application. Native-like experience regardless of network conditions os device capabilities. 
@@ -412,15 +391,15 @@ Benefits: [link](https://web.dev/progressive-web-apps/)
 - Reliable:
 - Installable:
 
-##### API Implementation
-###### [ WIP ]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/pwa-example)
+#### API Implementation
+##### [ pwa-example ]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/pwa-example)
 
 Examples to install / run / call:
 - to run http-server in the root app folder  `npx http-server .` or `npm install http-server -g && http-server` [link](https://github.com/http-party/http-server)
 - go to `http://localhost:8080/` 
 - open Inspect mode of the browser, tab Application and looking for Service Workers. Turn offline and refresh the index page to see the custom page for offline. 
 
-######  [Google sample of PWA](https://developers.google.com/codelabs/pwa-training/pwa03--going-offline#0)
+#####  [Google sample of PWA](https://developers.google.com/codelabs/pwa-training/pwa03--going-offline#0)
  - Follow the document to run and play with the application PWA
 
 _____
@@ -428,15 +407,10 @@ _____
 ________
 ##### #web-assemply-app
 
-##### Libraries used
-```sh
+#### _Knowledge sharing_  
 
-```
-
-##### _Knowledge sharing_  
-
-##### API Implementation
-###### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
+#### API Implementation
+##### APP-QWERT [Code-repo](https://github.com/leonardopache/java-script)
 
 Examples to call:
 - 
@@ -445,11 +419,7 @@ _____
 ________
 ##### #fe-security
 
-##### Libraries used
-```sh
-```
-
-##### _Knowledge sharing_  
+#### _Knowledge sharing_  
  [OWASP](https://owasp.org/www-project-top-ten/) (Open Web Application Security Project)
 
 Tools for development:
@@ -461,27 +431,29 @@ Tools to monitoring and logging (real time monitoring)
 - New Relic
 - Sentry
 
-##### API Implementation
-###### [N.A.] 
+#### API Implementation
+##### [N.A.] 
 
 _____
 ### <ins>SPA - Single Page Application</ins>  
 ________
 ##### #spa-react
 
-##### _Knowledge sharing_ 
+#### _Knowledge sharing_ 
  SPA - [Single Page Applications](https://www.digitalclaritygroup.com/single-page-application-make-sense/) `A single page application, in the simplist of definition, is when a web page is built, well, as a single page.`
+ 
  The principle behind the SPA's is create a structure and the navigation of this page represent only the change of the content, not all the page is re-load at every click. After the render of first page, all successive clicks will change only a segment of this page, (the page is structured as a components). 
-  ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/spa-vs-webapp.jpeg)
- Advantages
-    - More responsive, fluid user experience (after the initial page load).
-    - Ability to use existing APIs.
-    - Simpler development = faster go to market.
-    - Enables offline access to content.
-    - SPAs are easy to debug (with Chrome).
-    - It’s easier to make a mobile application.
-    - SPA can cache any local storage effectively.
-    - SPA separates UI and data.
+   ![spa vs mpa](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/spa-vs-webapp.jpg)
+ 
+ Advantages:
+  - More responsive, fluid user experience (after the initial page load).
+  - Ability to use existing APIs.
+  - Simpler development = faster go to market.
+  - Enables offline access to content.
+  - SPAs are easy to debug (with Chrome).
+  - It’s easier to make a mobile application.
+  - SPA can cache any local storage effectively.
+  - SPA separates UI and data.
 
  Disadvantages
 	- The speed of initial load can be slower than a site using a multi-page application (MPA) build.
@@ -494,8 +466,8 @@ ________
  - More similarities than differences among pages;
  - Performance-critical pages;
 
-##### API Implementation
-###### dbmovies app [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/spa-dbmovie-sample)
+#### API Implementation
+##### dbmovies app [Code-repo](https://github.com/leonardopache/java-script/tree/main/react/spa-dbmovie-sample)
  ##### Libraries used
 ```sh
 npm i axios styled-components 
