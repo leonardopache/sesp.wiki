@@ -11,6 +11,8 @@
 > - [WIP] [Cloud software-defined](#cloud)
 > - [WIP] [Hexagonal](#hexagonal)
 > - [WIP] [OO Patterns](#oo-patterns)
+> - [WIP] [Cloud Native architecture design](#cloud-native-arch-design)
+> - 
 > - [Useful information](#commands)
 
 ### <ins>Quality attributes / Architectural characteristics</ins>  
@@ -239,20 +241,31 @@ _____
 ________
 ##### #cloud
 
-#### Libraries used
-```sh
-dependencies needed
-```
-
 #### _Knowledge sharing_  
-	[Definition] 
+	Use one provider to build an architecture that better fits with the requirements (functional and not-funtional). The level of dependency with provider can go from use only an Insfrastructure in clound (IAAS), use the cloud plataform to build your own soluction (PASS) or just use a soluction already available from a provider (SAAS). 
+
+The models bellow are ordered from most manageable by the customer to the provider.
+ Private cloud:
+ IaaS:
+ CaaS:
+ PaaS:
+ FaaS:
+ SaaS: 
+
+Models of cloud deployments:
+ Public cloud:
+ Private cloud:
+ Hybrid cloud:
+ Community cloud:
+ Multi cloud:
+
+Arquitectural requirements: 
+ Functional:
+ Non-functional:
+
 
 #### PoC Implementation
 ##### [WIP] [Code-repo](https://github.com/leonardopache/)
-
-Examples to install / run / call:
-- Install 
-	`npm install`
 
 _____
 ### <ins>Hexagonal</ins>  
@@ -296,6 +309,26 @@ Examples to install / run / call:
 
 _____
 
+
+### <ins>Cloud Native architecture design</ins>  
+________
+##### #cloud-native-arch-design
+
+#### _Knowledge sharing_  
+	[Definition] 
+
+Microservices Architecture and Design:
+
+Event-Driven Architecture:
+
+Serveless Architecture:
+
+Cloud Native Data Architectures:
+
+#### PoC Implementation
+##### [WIP] [Code-repo](https://github.com/leonardopache/)
+
+_____
 ### <ins>Useful commands</ins>
 
 ##### #commands 

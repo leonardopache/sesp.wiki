@@ -1,30 +1,83 @@
 > [!NOTE] short description and summary 
 > - [WIP] [DDD](#ddd)
+> - [WIP] [Test Patterns](#test-pattern)
 > - [WIP] [Creational](#creational)
 > - [WIP] [Structural](#structural)
 > - [WIP] [Behavioral](#behavioral)
 > - [WIP] [Concurrency](#concurrency)
-> - [WIP] [Ant-Patterns](#ant-patterns)
+> - [WIP] [Anti-Patterns](#anti-patterns)
 > - [Useful information](#commands)
 
+### <ins>Patterns</ins>  
+________
+##### #patterns
+
+#### _Knowledge sharing_  
+	A pattern define the schema of structural organization to software system. A pattern provide group of predefined subsistems, define responsabilities and include rules to keep the organization between.
+
+##### key elements of a pattern:
+*WIP (quadrant of problem, strength, solution, consequence....)*
+
+##### common patterns in sw architecture:
+*WIP (list some well knowledge patterns in sw)*
+##### sw architecture isn't art:
+- architect of software search for effective solutions
+- big problems are resolved with a group of pre-defined solutions
+- most of the time finish the project is more important than reinvent the wheel
+- architect should be productive
+
+
+
+ref.
+
+
+________
 ### <ins>DDD</ins>  
 ________
 ##### #ddd
 
-#### Libraries used
-```sh
-dependencies needed
-```
+#### _Knowledge sharing_  
+	[Definition] 
+
+##### Model vs Implementation:
+
+*WIP (diagram of dependency between app, service, infra and domains)*
+
+Application:
+Service:
+Domain:
+Infrastructure:
+
+Build effective model:
+
+ref.
+[github DDD by examples](https://github.com/ddd-by-examples/library)
+________
+### <ins>Testing patterns</ins>  
+________
+##### #test-pattern
 
 #### _Knowledge sharing_  
 	[Definition] 
 
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
+Importance of automation of test:
 
-Examples to install / run / call:
-- Install 
-	`npm install`
+##### Test Pyramid:
+
+*WIP (pyramid of test)*
+ Big part of the work should be on automatized testing. 
+
+Unit tests:
+Integration tests:
+Contract tests:
+End-to-End tests:
+Exploratory Testing:
+
+UI tests:
+Acceptance Testing:
+
+ref.
+[Pyramid Test M.F.](https://martinfowler.com/articles/practical-test-pyramid.html)
 ________
 ### <ins>Creational</ins>  
 ________
@@ -101,9 +154,9 @@ Examples to install / run / call:
 - Install 
 	`npm install`
 ________
-### <ins>Ant-Patterns</ins>  
+### <ins>Anti-Patterns</ins>  
 ________
-##### #ant-patterns
+##### #anti-patterns
 
 #### Libraries used
 ```sh
