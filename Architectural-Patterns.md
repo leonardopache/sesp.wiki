@@ -65,27 +65,31 @@ ________
    - Work assignment structure: assigns responsibility for implementing and integrating the modules to the teams that will carry out these tasks
 
 ==Quality attributes==:
- The architectural attributes, or the "ilities" attributes that will drive the architecture decisions. 
+ The architectural attributes, or the *"ilities"* attributes that will drive the architecture decisions. 
    It's a group of keys that will define and help the construction/evolution of the software.
 
  Most commons attributes: [Complete List](https://en.wikipedia.org/wiki/List_of_system_quality_attributes)
- - Usability
- - Performance
- - Security
- - Reliability
- - Extensibility
- - Interoperability
- - Maintainability
+ - Usability (UX)
+ - Performance (Speed, Efficiency, Resource Consumption, Capacity, Scalability)
+ - Security ()
+ - Reliability (Availability, Robustness/Durability/Resilience, Recoverability/Survivability, Predictability, Accuracy)
+ - Extensibility ()
+ - Interoperability ()
+ - Supportability (Serviceability, Maintainability, Sustainability, Repair Speed, Testability, Flexibility, Installability)
+
+==FURPS+== 
+ developed by HP, it's an acronym for some quality attributes (functional and non-functional requirements)
+ ***F**unctionality*, ***U**sability*, ***R**eliability*, ***P**erformance*, ***S**upportability*
+ **+** was add later to represent restrictions like Design, Implementation, Interfaces or Physical constraints.
+
 
 ________
 ### <ins>Client/Server Multi-tier</ins>  
 ________
 ##### #multi-tier
 
-#### Libraries used
-```sh
-dependencies needed
-```
+#### MVC Model View Controller
+#### MVVM Model View ModelView
 
 #### _Knowledge sharing_  
 	[Definition] 

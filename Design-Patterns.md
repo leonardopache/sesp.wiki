@@ -6,6 +6,7 @@
 > - [WIP] [Behavioral](#behavioral)
 > - [WIP] [Concurrency](#concurrency)
 > - [WIP] [Anti-Patterns](#anti-patterns)
+> - [WIP] [Modeling](#modeling)
 > - [Useful information](#commands)
 
 ### <ins>Patterns</ins>  
@@ -174,7 +175,33 @@ Examples to install / run / call:
 	`npm install`
 
 _____
-### <ins>Useful commands</ins>
+### <ins>Modeling</ins>  
+________
+##### #modeling
+
+#### System Modeling
+#### UML 
+#### 4+1 Model
+ref: [4+1 article](https://www.cs.ubc.ca/~gregor/teaching/papers/4+1view-architecture.pdf)
+#### V&B Views and Beyond
+ref: [link](https://insights.sei.cmu.edu/library/views-and-beyond-documentation-template/)
+#### C4 Model
+ref: - [C4 mermaid template](https://mermaid.js.org/syntax/c4.html)
+#### Agile modeling 
+##### ADR Architecture Decision Record 
+ref: [link](https://github.com/joelparkerhenderson/architecture-decision-record)
+##### MADR Markdown Any Decision Records
+ref: [link](https://adr.github.io/madr/)
+
+
+
+####
+
+
+#### PoC Implementation
+
+_____
+### <ins>Useful information</ins>
 ____
 ##### #commands 
 

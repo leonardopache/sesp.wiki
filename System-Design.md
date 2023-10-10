@@ -5,6 +5,7 @@
 	4. Behavioral
 	5. Concurrency
 	6. Anti-Patterns
+	7. Modeling
 2. [Architectural Patterns](Architectural-Patterns)
 	1. [Quality attributes / Architecture characteristics](Architectural-Patterns#quality-attributes)
 	2. Client/Server Multi-tier
@@ -18,14 +19,14 @@
 	10. Cloud Software-Defined
 	11. Microkernel
 	12. Hexagonal
-4. [Design Principles](Design-Principles)
+3. [Design Principles](Design-Principles)
 	1. Coding Standards
 	2. Interactive Development
 	3. Pair Programming
 	4. Refactoring
 	5. SOLID
 	6. Clean Architecture
-5. [Observability and Monitoring](Observability-Monitoring)
+4. [Observability and Monitoring](Observability-Monitoring)
 	1. Prometheus
 	2. Splunk
 	3. ELK
@@ -34,14 +35,14 @@
 	6. Telegraph
 	7. Loki
 	8. Promtail
-6. [API / Integration](API-Integration)
+5. [API / Integration](API-Integration)
 	1. API Design Patterns
 	2. OpenAPI/Swagger
-7. WEB vs Mobile
-8. Data design
-9. [Security](Security)
+6. WEB vs Mobile
+7. Data design
+8. [Security](Security)
 	1. OpenID
 	2. Authorization/Authentication
 	3. Oauth
-10. App/ Solution/ Enterprise Arch.
-11. Quality
+9. App/ Solution/ Enterprise Arch.
+10. Quality
