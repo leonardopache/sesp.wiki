@@ -89,7 +89,12 @@ ________
 ##### #multi-tier
 
 #### MVC Model View Controller
+#### MVP Model View Presenter
 #### MVVM Model View ModelView
+#### MVVM-C Model View ModelView
+#### VIPER View Interactor Presenter Entity Router
+https://medium.com/@smalam119/viper-design-pattern-for-ios-application-development-7a9703902af6
+
 
 #### _Knowledge sharing_  
 	[Definition] 
