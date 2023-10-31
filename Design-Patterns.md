@@ -51,6 +51,16 @@ Infrastructure:
 
 Build effective model:
 
+Essetial patterns for DDD
+- VO ()
+- Entities
+- 'Raiz agregada'
+- Repository
+ - Use case
+ - Bounded context
+ - Repository Factory
+ - Domain Service
+
 ref.
 [github DDD by examples](https://github.com/ddd-by-examples/library)
 ________

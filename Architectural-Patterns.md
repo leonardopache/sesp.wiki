@@ -88,11 +88,51 @@ ________
 ________
 ##### #multi-tier
 
+#### Multi-Tier Software Design
+ Have the potential to be spread the computer resources separated on multiple computers. Each logical function is usually referred as a layer or tier, receives inputs and provide outputs to other layers. 
+```mermaid
+flowchart LR
+	A[Request]
+	B[Presentation]
+	C[Logic]
+	D[Accessor]
+	E[Persistence]
+	A -->B
+	B -->C
+	C -->D
+	D -->E
+```
+- Persistence: Storage layer.
+- Accessor: Are responsible for execute queries in persistence layer.
+- Logic: Layer that receive user inputs process, persists and return some output.
+- Presentation: How to show the app information well structured and friendly for the user.
+- Requester/ Consumer: Every actor that execute actions in the application
+- Elsewhere: Every external communication/integration needed by the application. 
+
+Principal pro/cons of Multi-Tier:
+	+ Modularity
+	+ Reliability
+	+ Division of responsibility
+	+ Performance and scalability
+	- Network latency
+	- Security (More communication point to cover)
 #### MVC Model View Controller
+```mermaid
+flowchart LR
+	A(View)
+	B(Controller)
+	C(Model)
+	A --> B
+	B --> A
+	B --> C
+	C --> B
+```
+The controller is placed between the view and model in such a way that they can communicate to each other only through the controller.
+- View layer represent the final output and also is used to accept Inputs
+- Controller is the intermediary and will parse the inputs from user and output from model
+- Model manage the data and business logic of the application 
 #### MVVM Model View ModelView
 
-#### _Knowledge sharing_  
-	[Definition] 
 
 #### PoC Implementation
 ##### [WIP] [Code-repo](https://github.com/leonardopache/)
@@ -101,6 +141,9 @@ Examples to install / run / call:
 - Install 
 	`npm install`
 
+Ref:
+- ISBN 9780127323503 ch01.1
+- ISBN 9781484279717 ch27
 ________
 ### <ins>Micro-kernel</ins>  
 ________

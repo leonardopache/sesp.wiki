@@ -90,6 +90,7 @@ _____
 ### <ins>SOLID</ins>  
 ________
 ##### #solid
+- https://learning.oreilly.com/library/view/java-design-patterns/9781484279717/html/395506_3_En_1_Chapter.xhtml 
 
 #### Libraries used
 ```sh
