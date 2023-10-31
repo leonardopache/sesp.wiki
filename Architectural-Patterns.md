@@ -131,7 +131,12 @@ The controller is placed between the view and model in such a way that they ca
 - View layer represent the final output and also is used to accept Inputs
 - Controller is the intermediary and will parse the inputs from user and output from model
 - Model manage the data and business logic of the application 
+#### MVP Model View Presenter
 #### MVVM Model View ModelView
+#### MVVM-C Model View ModelView
+#### VIPER View Interactor Presenter Entity Router
+https://medium.com/@smalam119/viper-design-pattern-for-ios-application-development-7a9703902af6
+
 
 
 #### PoC Implementation
