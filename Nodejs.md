@@ -17,11 +17,7 @@ npm i body-parser
 npm i mongoose 
 ```
 
-#### _Knowledge sharing_  
-REST API Definition: 
-	
-Protocolo:
-	
+REST API Definition: [REST](API-Integration#rest)
 
 ![](https://raw.githubusercontent.com/leonardopache/sesp/main/SESP/_files/Pasted%20image%2020230604170652.png)
 
@@ -146,53 +142,7 @@ ______
 npm i express
 npm i ws
 ```
-#### _Knowledge sharing_  
-Websocket:
-
-> Websocket it's a protocol that provide *Full duplex and async* communication between client/server over TCP/IP.
-
-```mermaid
-%% Websocket sequence diagram
-sequenceDiagram
-	alt	call upgrade policy
-    client->>server: Client call ws://mywebsocket.com/chat
-    server->>client: HTTP 101 response
-    end
-    alt bidierctional messages
-    server->>client: send data 1
-    server->>client: send data 2
-    client->>server: send msg
-    end
-    alt	server close channel
-    server->>client: close
-    client->>server: close response
-    end
-```
-
-	Events:
-		- Open
-		- Message
-		- Error
-		- Ping/Pong
-		- Close
-	Methods:
-		- Send
-		- Close
-	Attributes:
-		- readyState
-		- bufferedAmount
-		- protocol
-
-	Communication:
-	- Client start communication sending HTTP request (Upgrade)
-	- Server HTTP 101 Response
-	- Bidirectional Websocket message allowed for undeterminated time or until the server close Connection
-	
-	Benefits:
-	- Reduce workload on server operations, good for real-time stream. 
-	- Faster communication in both sides
-	- Can transfer big amount of data in multiples messages.
-
+Websocket API Definition: [Websocket](API-Integration#websocket)
 #### API Implementation
 - ##### echo-msg [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:
@@ -244,8 +194,7 @@ ____
 ```sh
 npm i 
 ```
-
-#### _Knowledge sharing_  
+gRPC API Definition: [gRPC](API-Integration#grpc)
 #### API Implementation
 ##### [WIP]  [Code-repo](https://github.com/leonardopache/java-script/tree/main/nodejs/)
  Libraries:

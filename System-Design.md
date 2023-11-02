@@ -8,13 +8,13 @@
 	7. Modeling
 2. [Architectural Patterns](Architectural-Patterns)
 	1. [Quality attributes / Architecture characteristics](Architectural-Patterns#quality-attributes)
-	2. Client/Server Multi-tier
+	2. [Client/Server Multi-tier](Architectural-Patterns#multi-tier)
 	3. . OO Patterns
 	4. Integration Patterns
 	5. SOA
 	6. Event-Driven
 	7. Serverless
-	8. Micro Services
+	8. [Micro Services](Architectural-Patterns#microservices)
 	9. Big Data
 	10. Cloud Software-Defined
 	11. Microkernel

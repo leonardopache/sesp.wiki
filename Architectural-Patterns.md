@@ -1,9 +1,9 @@
 > [!NOTE] short description and summary 
 > - [Quality attributes](#quality-attributes)
-> - [WIP] [Client/Server Multi-tier](#multi-tier)
+> - [Client/Server Multi-tier](#multi-tier)
 > - [WIP] [Micro-kernel](#micro-kernel)
 > - [WIP] [SOA](#soa)
-> - [WIP] [Microservices](#microservices)
+> - [Microservices](#microservices)
 > - [WIP] [Integration patterns](#integration-patterns)
 > - [WIP] [Event-Driven](#event-driven)
 > - [WIP] [Serverless](#serverless)
@@ -23,7 +23,7 @@ ________
 > A Software architecture is the set of design decisions which, if made incorrectly, may cause your project to be cancelled.” (ROZANSKI; WOODS, 2011)
 
 ==Architecture is a set of Structures==: 
- - **Component-and-connectors structures (C&C):** describe how the runtime elements have behavior (component) and interaction (connectors). Components can be services, clients, servers, etc and connectors are the way of communication such as call return, pipes, process synchronization, etc.
+ - **Component-and-connectors structures (C&C):** describe how the runtime elements have behaviour (component) and interaction (connectors). Components can be services, clients, servers, etc and connectors are the way of communication such as call return, pipes, process synchronisation, etc.
  
   C&C helps to answer questions like:
    - What are the major executing components and how do they interact at runtime?
@@ -37,22 +37,22 @@ ________
    - Service structure: units are services that interoperate through coordination mechanism, such as messages. Help engineer a system composed of components that may have been developed independently of each other.
    - Concurrency structure: allows the architect to determine opportunities for parallelism and the locations where resource contention may occur
 
- - **Module structures:** partition systems into implementation units, showing how a system is structured as set of code. Modules represent specific computational responsibility and it's the base of program team assignment. Modules are like classes, packages, layers, etc. Relations between modules follow the UML notation (uses, generalization (is a), and  is part of).
+ - **Module structures:** partition systems into implementation units, showing how a system is structured as set of code. Modules represent specific computational responsibility and it's the base of program team assignment. Modules are like classes, packages, layers, etc. Relations between modules follow the UML notation (uses, generalisation (is a), and  is part of).
  
   Modules helps to answer questions like:
    - What is the primary functional responsibility assigned to each module?
    - What other software elements is a module allowed to use?
    - What other software does it actually use and depend on?
-   - What modules are related to other modules by generalization or specialization (i.e., inheritance) relationships? 
+   - What modules are related to other modules by generalisation or specialisation (i.e., inheritance) relationships? 
 
   Useful Module structures
    - Decomposition structure: modules that are related to each other by the “is-a-submodule-of” relation.
    - Uses structure: units are related by the uses relation. One unit of software uses another if the correctness of the first requires the presence of a correctly functioning version of the second.
    - Layer structure: modules are layers and it's an abstraction that provide a set of services.
-   - Class (or generalization) structure: modules are classes, and they are related through an “inherits-from” or “is-an-instance-of” relation.
+   - Class (or generalisation) structure: modules are classes, and they are related through an “inherits-from” or “is-an-instance-of” relation.
    - Data model: describes the static information structure in terms of data entities and their relations.
 
- - **Allocation structure:** mapping from software structures to the system's non-software structure such as organization, development, test and execution environments. 
+ - **Allocation structure:** mapping from software structures to the system's non-software structure such as organisation, development, test and execution environments. 
  
   Allocation helps to answer questions like:
    - Which processor(s) does each software element execute on?
@@ -81,8 +81,6 @@ ________
  developed by HP, it's an acronym for some quality attributes (functional and non-functional requirements)
  ***F**unctionality*, ***U**sability*, ***R**eliability*, ***P**erformance*, ***S**upportability*
  **+** was add later to represent restrictions like Design, Implementation, Interfaces or Physical constraints.
-
-
 ________
 ### <ins>Client/Server Multi-tier</ins>  
 ________
@@ -118,6 +116,9 @@ Principal pro/cons of Multi-Tier:
 	- Security (More communication point to cover)
 #### MVC Model View Controller
 ```mermaid
+---
+title: MVC
+---
 flowchart LR
 	A(View)
 	B(Controller)
@@ -131,24 +132,79 @@ The controller is placed between the view and model in such a way that they ca
 - View layer represent the final output and also is used to accept Inputs
 - Controller is the intermediary and will parse the inputs from user and output from model
 - Model manage the data and business logic of the application 
+
+Ref: isbn 9781484290699-[ch2](https://learning.oreilly.com/library/view/ios-architecture-patterns/9781484290699/html/531999_1_En_2_Chapter.xhtml)
 #### MVP Model View Presenter
-#### MVVM Model View ModelView
-#### MVVM-C Model View ModelView
+```mermaid
+---
+title: MVP
+---
+flowchart LR
+A(View)
+B(Presenter)
+C(Model)
+A -->|User action| B
+B -->|Update UI| A
+B -->|Update model| C
+C -->|Model changed| B
+```
+This model from 1990's is a derivation of MVC, is used to build *user interfaces* and different of his predecessor, the Presenter layer act like a *middle-man* and all presentation logic is pushed to this layer. The benefits achieved with this pattern are facilitate of automated UnitTest, separation of concerns in the presentation, usually the relation of view and presenter is 1:1 but is possible have multiples presenters for complex view.
+- View: interface that display data (from model) and route user commands to the presenter act the data. 
+- Presenter: the middle-man between view and model, receive data from model and formats it for the view.
+- Model: interface defining the data to be displayed.
+
+Ref: isbn 9781484290699-[ch3](https://learning.oreilly.com/library/view/ios-architecture-patterns/9781484290699/html/531999_1_En_3_Chapter.xhtml)
+#### MVVM Model View ViewModel
+```mermaid
+---
+title: MVVM
+---
+flowchart LR
+A(View)
+B(ViewModel)
+C(Model)
+A <-->|Data binding| B
+B -->|Notifies| C
+C -->|Updates| B
+```
+This model is from 2000's and it try to simplify event-driven programming of web interfaces. It's the evolution of MVP and the presenter layer is replaced by ViewModel and the main difference, the 1:1 reference between view and presenter doesn't exists, the ViewModel has no reference to the View.
+- View: combination of *ViewUI* (show data to user) and *ViewUIController* (coordinator routing, navigation). The view doesn't have any logic and the view can have multiples ViewModel.
+- ViewModel: Link between View and Model, ViewModel is owned by the View and Model is owned by the ViewModel.
+- Model: as in MVC or MVP model are components in charge of business logic, and storing/manipulating the application data.
+
+Ref: isbn 9781484290699-[ch4](https://learning.oreilly.com/library/view/ios-architecture-patterns/9781484290699/html/531999_1_En_4_Chapter.xhtml)
 #### VIPER View Interactor Presenter Entity Router
-https://medium.com/@smalam119/viper-design-pattern-for-ios-application-development-7a9703902af6
+```mermaid
+---
+title: VIPER
+---
+flowchart LR
+ A(View)
+ B(Presenter)
+ C(Router)
+ D(Interactor)
+ A -->|View owns Presenter| B
+ B -->|Presenter owns Router| C
+ B -->|Presenter owns Interactor| D
+ subgraph sub
+  direction TB
+  Sercice-->Entity
+  end
+ D --> Sercice
+```
+This model is from 2014 and was the first attempt to apply the Clean Architecture where each component has a unique responsibility. 
+View: UIViewController
+Interactor: Component that contains the business logic
+Presenter: Central component, receive interaction from View, receive information from Interactor as simple data (not entities) and it handles navigation to other screens using the Router.
+Entity: Object models
+Router: Responsibilities regarding the creation and navigation between screens
 
-
-
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
-
-Examples to install / run / call:
-- Install 
-	`npm install`
+Ref: isbn 9781484290699-[ch5](https://learning.oreilly.com/library/view/ios-architecture-patterns/9781484290699/html/531999_1_En_5_Chapter.xhtml)
 
 Ref:
-- ISBN 9780127323503 ch01.1
-- ISBN 9781484279717 ch27
+- ISBN 9780127323503 
+- ISBN 9781484279717 
+- ISBN 9781484290699
 ________
 ### <ins>Micro-kernel</ins>  
 ________
@@ -193,21 +249,26 @@ _____
 ________
 ##### #microservices
 
-#### Libraries used
-```sh
-dependencies needed
-```
-
 #### _Knowledge sharing_  
-	[Definition] 
+ Microservices came to try to solve problems in keep the maintenance and upgrade of monolithic application when it size and complexity became a nightmare. To do this the idea is do the usage of multiple design patterns to split the application as [DDD](Design-Patterns#ddd) in multiples small application (*micro*) where can operate totally isolated to the other , it include that each *ms* has your own DB, and the communication is based on lightweight protocols (*services*). 
+ 
+**Benefits of microservices:**
+- Improvement in continuous delivery with more simple *testability*.
+- Small services and the independence between each other contribute to easily *maintainability*, *deployability* and *scalability*
+- Better fault isolation
+- As the communication use patterns common to multiples languages it's possible to use new technologies easy and combine different technologies.
+- Contribute to the teams be more autonomous
 
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
-
-Examples to install / run / call:
-- Install 
-	`npm install`
-
+**In opposite, there are some drawbacks in this architecture:**
+- Challenge to define the set of services
+- Complexity application require a careful coordination between the services 
+- Deployment of isolation services can impact in multiples points in the application
+- Working with distributed system is complex
+#### Communication
+##### _REST_
+read the complete description [here](API-Integration#rest)
+##### _gRPC_
+read the complete description [here](API-Integration#grpc)
 _____
 ### <ins>Integration patterns</ins>  
 ________
@@ -228,6 +289,8 @@ Examples to install / run / call:
 - Install 
 	`npm install`
 
+Ref: https://learning.oreilly.com/library/view/enterprise-integration-patterns/0321200683/
+
 _____
 ### <ins>Event-Driven</ins>  
 ________
@@ -237,13 +300,11 @@ ________
 ```sh
 dependencies needed
 ```
-
 #### _Knowledge sharing_  
-	[Definition] 
-
+	
 #### PoC Implementation
 ##### [WIP] [Code-repo](https://github.com/leonardopache/)
-
+[code1]()
 Examples to install / run / call:
 - Install 
 	`npm install`
@@ -252,7 +313,7 @@ _____
 ### <ins>Serverless</ins>  
 ________
 ##### #serverless
-
+WIP https://martinfowler.com/articles/serverless.html
 #### Libraries used
 ```sh
 dependencies needed

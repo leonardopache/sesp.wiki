@@ -1,6 +1,6 @@
 Welcome to the sesp wiki!
 
-1. [Program Languages](Program-Languages)
+1. [Program Languages](Program-Languages) *(Implementation of multiples patterns)*
 	1. Algorithms
 	2. JVM Based
 	3. Interpreted
@@ -12,15 +12,15 @@ Welcome to the sesp wiki!
 	4. Compiled
 	5. Native Images
 	6. [Reactive Program](Reactive-Program)
-2. [System Design](System-Design)
-	1. Design System
-	2. Architectural Patterns
-	3. Design Principles
+2. [System Design](System-Design) *(Conceptual definition of system design)*
+	1. [Design Patterns](Design-Patterns)
+	2. [Architectural Patterns](Architectural-Patterns)
+	3. [Design Principles](Design-Principles)
 	4. Observability and Monitoring
-	5. API / Integration
+	5. [API / Integration](API-Integration)
 	6. WEB vs Mobile
 	7. Data design
-	8. Security
+	8. [Security](Security)
 	9. App/ Solution/ Enterprise Arch.
 	10. Quality
 3. Cloud
