@@ -1,19 +1,17 @@
 > [!NOTE] short description and summary 
 > - [Quality attributes](#quality-attributes)
 > - [Client/Server Multi-tier](#multi-tier)
-> - [WIP] [Micro-kernel](#micro-kernel)
+> - [Micro-kernel](#micro-kernel)
 > - [WIP] [SOA](#soa)
 > - [Microservices](#microservices)
 > - [WIP] [Integration patterns](#integration-patterns)
-> - [WIP] [Event-Driven](#event-driven)
+> - [Event-Driven](#event-driven)
 > - [WIP] [Serverless](#serverless)
 > - [WIP] [Big Data](#big-data)
 > - [WIP] [Cloud software-defined](#cloud)
 > - [WIP] [Hexagonal](#hexagonal)
 > - [WIP] [OO Patterns](#oo-patterns)
 > - [WIP] [Cloud Native architecture design](#cloud-native-arch-design)
-> - 
-> - [Useful information](#commands)
 
 ### <ins>Quality attributes / Architectural characteristics</ins>  
 ________
@@ -89,16 +87,19 @@ ________
 #### Multi-Tier Software Design
  Have the potential to be spread the computer resources separated on multiple computers. Each logical function is usually referred as a layer or tier, receives inputs and provide outputs to other layers. 
 ```mermaid
+---
+title: Layers
+---
 flowchart LR
 	A[Request]
 	B[Presentation]
 	C[Logic]
 	D[Accessor]
 	E[Persistence]
-	A -->B
-	B -->C
-	C -->D
-	D -->E
+	A --- B
+	B --- C
+	C --- D
+	D --- E
 ```
 - Persistence: Storage layer.
 - Accessor: Are responsible for execute queries in persistence layer.
@@ -206,29 +207,51 @@ Ref:
 - ISBN 9781484279717 
 - ISBN 9781484290699
 ________
-### <ins>Micro-kernel</ins>  
+### <ins>Microkernel</ins>  
 ________
 ##### #micro-kernel
 
-#### Libraries used
-```sh
-dependencies needed
-```
+https://learning.oreilly.com/library/view/software-architecture-patterns/9781491971437/ch03.html#idm46407727675072
 
 #### _Knowledge sharing_  
-	[Definition] 
+ Also referred as plugin-architecture pattern allows you to add additional features as a plugins to the core application, the key point is extensibility and feature separation. 
 
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
+```mermaid
+---
+title: Microkernel
+---
+flowchart LR
+ subgraph Core
+    System
+ end
+B(Plugin Component)---Core
+C(Plugin Component)---Core
+Core --- D(Plugin Component)
+Core --- E(Plugin Component)
+```
+##### Core system:
+Traditionally the core system contains a minimal functionality required to make it functional. The core needs to know about what plugins modules are available and how to get them. A common way is through some plugin registry. The registry contains information about each plugin, including things like its name, data contract, and remote access protocol details.
+##### Plugin modules:
+Are stand-alone and independent  that contain specialised, additional or custom logic that is meant to enhance/extend to the core to produce additional business capabilities. it is important to avoid dependency issues between plugins keeping they independent/isolated or keep a minimum communication. 
+##### Plugin/Core connection:
+	- OSGi (Open Service Gateway initiative)
+	- Messaging
+	- Web services
+##### ***Pros/Cons of the pattern***
+ **\+ Overall agility:** Good agility in changes as it's prepared to adopt custom implementations and make it isolated.
+ **\+ Deployment:** Good point based on how the pattern is implemented, but the modules can be add dynamically to the core in runtime execution.
+ **\+ Testability:** Good also because the isolation of the modules, it can be easy testable mocking the core.
+ **\+ Performance:** Good, with this pattern the build of the application can be customised to include only is needed.
+ **\- Scalability:** Low because the concept of a core application it can be a challenge to scale. 
+ **\- Complexity in development:** Low, this architecture is based on design and contract governance what is complex to implement. Contract versioning, plugin registry, plugin granularity, etc.
 
-Examples to install / run / call:
-- Install 
-	`npm install`
+Ref:
+- ISBN-9781491971437
 ________
 ### <ins>SOA</ins>  
 ________
 ##### #soa
-
+https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/45460494-ac40-47e3-9d76-731dd2a48e12.xhtml
 #### Libraries used
 ```sh
 dependencies needed
@@ -249,6 +272,7 @@ _____
 ________
 ##### #microservices
 
+Review this chapter and upgrade it https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/45854889-267b-45bb-b951-a54c22f5d850.xhtml
 #### _Knowledge sharing_  
  Microservices came to try to solve problems in keep the maintenance and upgrade of monolithic application when it size and complexity became a nightmare. To do this the idea is do the usage of multiple design patterns to split the application as [DDD](Design-Patterns#ddd) in multiples small application (*micro*) where can operate totally isolated to the other , it include that each *ms* has your own DB, and the communication is based on lightweight protocols (*services*). 
  
@@ -264,11 +288,19 @@ ________
 - Complexity application require a careful coordination between the services 
 - Deployment of isolation services can impact in multiples points in the application
 - Working with distributed system is complex
-#### Communication
-##### _REST_
-read the complete description [here](API-Integration#rest)
-##### _gRPC_
-read the complete description [here](API-Integration#grpc)
+#### Communication [WIP communitcation Patterns ](https://learning.oreilly.com/videos/event-driven-microservices/9781491944165/9781491944165-video239915/)
+**_REST_**
+ read the complete description [here](API-Integration#rest)
+**_gRPC_**
+ read the complete description [here](API-Integration#grpc) 
+
+**_Event-Driven Microservices_**
+
+
+#### Microservices Chassis [WIP]
+https://learning.oreilly.com/videos/developing-microservices-using/10000MNHV202252/
+
+Ref:
 _____
 ### <ins>Integration patterns</ins>  
 ________
@@ -296,44 +328,139 @@ _____
 ________
 ##### #event-driven
 
-#### Libraries used
-```sh
-dependencies needed
-```
 #### _Knowledge sharing_  
-	
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
-[code1]()
-Examples to install / run / call:
-- Install 
-	`npm install`
+	Decoupled systems that run in response to events. 
+The event-driven pattern is a distributed asynchronous architecture pattern used to produce highly scalable applications. It can be used for small or large/complex applications. It is made up of highly decoupled event processing components that asynchronously receive and process events.
+##### **_Process streaming_:**
+ Usually related to real-time processing, streaming refer to a programming architecture where data is computed as it is produced or received. 
+##### **Event collaboration pattern:** 
+ Is often used to build collaboration between services in a single business workflow where each service listening to events and then creating new ones.
+- *Command, Events Documents and Queries:*
+	- ***Commands*** -> is a request to a given service to perform an action and thus can be rejected or fail a validation. 
+	  - Should be named with a verb in the imperative form. *(CreateOrderCommand)*.
+	  - Typically, commands affect one service and a specific domain.
+	  - They usually aren’t published to several subscribers, only one.
+	  - Often commands are messages but a command can also be an HTTP request if the service receives changes through an API instead of a message broker.
+	- ***Events*** -> The common block of event-driven architectures, notify that something has changed in a domain, are used to pass information throughout the architecture’s components.
+	  - Should be named in the past participle verb and inform that something has happened. *(OrderCreatedEvent)*. 
+	  - As they are facts, something that already happened, aren’t liable to be rejected.
+	  - They are often published to several consumers and can accommodate new consumers in the future.
+	- ***Documents*** -> Similar to events, are published when a given aggregate or entity changes, but they contain all the entity’s information (not only the information related to the change).
+	  - They often are triggered by changes in the aggregate. 
+	  - They often don’t give information about what change triggered the document.
+	  - Each receiver would have to interpret it in the way that made sense to that service.
+	- **Queries** -> Used to request information from a service’s data.
+	  - Typically, they aren’t messages.
+	  - They are often synchronous requests like an HTTP request.
+	  - They never change state, simply request information.
+- *Message Brokers:* In broker topology there is no central event mediator, the message flow is distributed across the event processor components. This topology is useful when you have a simple event processing flow and you don't need a central event orchestration. In this topology a ***broker*** component contains all of the event channel within the event flow, event channels can be messages queue or topics, or both. 
+- *Mediators:* 
+```mermaid
+---
+title: Mediator topology
+---
+flowchart LR
+ B(Event)--> Q[/Event Queue/]
+ Q -->  W(Event Mediator)
+ W --> G[/Event Channel/]
+ G --> U(Event Processor)
+```
+ Useful for some level of orchestration to process the events, the principal components are event queue, event mediator, event channels and event processors.
+	- *Event:* Start point, when something is sent to an queue
+	- *Event queue:* Used to transport the message to the mediator
+	- *Event mediator:* Receive the event and orchestrates it by sending asynchronous to the event channel to process the event.
+	- *Event channel:* Can be either message queues or message topics (most common), so that can be processed by multiple event processors.
+	- *Event processor:* It's a component that contain the application business logic necessary for processing the event. It's self-contained, independent and decoupled.
+- *Events for notification:* The system sends event messages to **notify** other systems of a change in its domain. The system that send the notification doesn't really care much about the response. 
+##### **Stateful Patterns:**
+- *Event sourcing:* The principal source of truth become the event store, whenever makes a change of state, this changes are recorded in a way that the system state can be rebuild reprocessing the events at any time in the future.
+- *CQRS (Command Query Responsibility Segregation):*  is the notion of having separate data structures for reading and writing information. Strictly CQRS isn't really about events, in complex domains, a single model for reads and writes gets too complicated, and we can simplify by separating the models. Using CQRS has measured against the additional complexity of having separate models.
+- *Event-Carried State Transfer:* Update clients of a system in a way that they don't need to request to the source for information to do the work. Basically the copy of the data will be replicated in multiples clients, it's a downside, but all clients gain in resilience, if the source is down the clients continue working because already has the information.
+##### Consistency and Concurrency in Event-Driven System: ([wip ch-11](https://learning.oreilly.com/library/view/designing-event-driven-systems/9781492038252/ch11.html))
+- Eventual Consistency:
+- The single writer principle:
+- Atomicity with transactions:
+- Identity and concurrency control:
+##### Common Event-Driven Patterns: ([wip ch-3.1.6](https://learning.oreilly.com/library/view/practical-event-driven-microservices/9781484274682/html/517201_1_En_3_Chapter.xhtml))
+- Send/Receive Pattern:
+- Publish/Subscribe Pattern:
+- Request/Response Pattern:
+- SAGA Pattern:
+##### Request vs. Event driven services
+ In a single sentence, Request-Driven services are typically synchronous API (REST) while Event-Driven services use event queues. 
+Request-driven: is suitable in cases that events are not benefit, where the asynchronous characteristics of events doesn't fits, *PS. avoid the pitfall of using a high quantity of request-driven services throughout the whole architecture*. Using request-driven services in specific use cases maybe makes sense.
+##### Pitfalls and Anti-patterns:
+<u>Faking Synchronous Responses:</u>  when using event-driven approach we should embrace the asynchronous nature and the eventual consistency (or slight inconsistency) that it imply. Never block to a synchronous response.
+<u>Command Publishing:</u> Keep the relation of one command  to one service, if feel that the command need to be published to different services, or the command has much responsibility or there is a problem in domain separation.
+<u>Passive-Aggressive Events:</u> hide in an event the expectation to the recipient carry out an action. Good explanation by [Hugo Filipe in Practical Event-Driven Microservice Architecture.](https://learning.oreilly.com/library/view/practical-event-driven-microservices/9781484274682/html/517201_1_En_3_Chapter.xhtml#:-:text=Much%20like%20when,do%20the%20dishes.) *"Much like when my wife states that there are dirty dishes in the sink, she is stating the fact that there are dirty dishes in the kitchen, much like an event, but it has a hidden message behind it – that I really should do the dishes."*
 
+**Why to use:**
+- Integration of heterogeneous systems
+- Provide decoupled services communication
+- Scale and fail independently
+- Agile development
+
+Ref. 
+- ISBN:9781484274682
+- ISBN:9781492038252
+  [Martin Fowler - event-driven](https://martinfowler.com/articles/201701-event-driven.html)
+- ISBN:9781491971437
 _____
 ### <ins>Serverless</ins>  
 ________
 ##### #serverless
 WIP https://martinfowler.com/articles/serverless.html
-#### Libraries used
-```sh
-dependencies needed
-```
-
 #### _Knowledge sharing_  
-	[Definition] 
+	Amazon released its Lambda serverless platform in 2014 but only 5 years late it became a hot topic and many organisations are working to include it in their IT solutions.
+ 
+>*"An architectural approach to software solutions that relies on small independent functions running on transient servers in an elastic runtime environment."* 
 
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
+serverless paradigm has become popular as the network has become an ever-larger factor in designing and implementing applications. The server-side application worked fine even if the client applications could not connect to it all the time. The term  serverless is commonly associate with FaaS *(functions as a service)* and can be also associate to BaaS *(backend as a service)*. 
+##### Why to use
+ The serverless paradigm can provide an application working fine even if the client application could not connect to it all the time. 
 
-Examples to install / run / call:
-- Install 
-	`npm install`
+Pros/Cons:
+\+ Developers can spend less time coding against the network and focus in the features implementation reducing the costs too.
+\+ Separating the platform from the code you easily deal with problems such scaling or reliability.
+\+ More fine-grained adjustment in the hosting costs as companies don't need to have idle server capacity.
+\- Spinning up machines takes time
+\- Debugging is more complicated as the information sail from different machines that disappear at time.
+\- Added work is needed to provide tracing and monitoring solutions
+\- Security can be more demanding in a serverless environment.
+\+ Serverless helps to getting "done" faster.
+##### Features of Serverless platform
+- **Event-Driven**: A key element in serverless systems is the ability to easily support event-driven architectures. If your architecture relies on of event-driven messages like *Event notification, Event-carried state or Event-sourcing*, a serverless solution may be a good choice.
+- **Auto-Scaling:** For systems that need to handle lots of small data messages from lots of independent components, a streaming data platform makes sense. They are designed to handle thousands of small messages per second.
+- **Stream Data:** is the ability to scale the size and capacity of your solution automatically.
+- **Fault Tolerance:** Continue to successfully operate even in the face of failures.
+##### Serverless Platform blueprint
+- **AWS Lambdas:** [Reference](https://aws.amazon.com/lambda/)
+	- ***Supported Languages:*** basically support Java, Go Nodejs, C#, Python and Ruby. More can be added with the [runtime API](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html)
+	- ***Security options:*** AWS IAM.
+	- ***API routing:*** AWS API Gateway.
+	- ***Workflow and Orchestrations:*** AWS Step Functions. 
+	- ***Metrics and Monitoring:*** AWS CloudWatch
+- **Microsoft Azure Functions:** [Reference](https://azure.microsoft.com/en-us/products/functions/)
+	- ***Supported Languages:*** C#, JavaScript, TypeScript, Java, PowerShell and Python
+	- ***Security options:*** SSL Certificates, Microsoft Active Directory or OAuth providers. 
+	- ***API routing:*** Azure API Management
+	- ***Workflow and Orchestrations:*** Azure Durable Functions, Azure Logic Apps or Microsoft’s Power Automate.
+	- ***Metrics and Monitoring:*** Application Insights 
+- **Google Cloud Functions:** [Reference](https://cloud.google.com/functions)
+	- ***Supported Languages:*** Node.js, Python, and Go.
+	- ***Security options:*** Google Cloud Platform (GCP) account.
+	- ***API routing:*** API management functionality or Cloud Endpoints.
+	- ***Workflow and Orchestrations:***  Cloud Composer based on Apache Airflow.
+	- ***Metrics and Monitoring:*** Stackdriver Monitoring or audit logging.
 
+Ref:
+- ISBN:9781492074915
+- ISBN:9781492059882
 _____
 ### <ins>Big Data</ins>  
 ________
 ##### #big-data
-
+https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/f7942d4d-0f3c-4aed-ac2c-42a61867d40b.xhtml
 #### Libraries used
 ```sh
 dependencies needed
@@ -405,6 +532,7 @@ _____
 ________
 ##### #oo-patterns
 
+https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/3e743795-bd1a-4ae3-bee9-5041ea2aeff6.xhtml
 #### Libraries used
 ```sh
 dependencies needed
@@ -442,7 +570,7 @@ Cloud Native Data Architectures:
 ##### [WIP] [Code-repo](https://github.com/leonardopache/)
 
 _____
-### <ins>Useful commands</ins>
+### <ins>placeholder</ins>
 
-##### #commands 
+##### #placeholder 
 

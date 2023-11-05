@@ -15,7 +15,7 @@ ________
 ##### _Knowledge sharing_  
 	[Definition] 
 #### #soap
-
+________
 #### #rest
 
 ##### REST API
@@ -76,11 +76,14 @@ Caching is an excellent solution but some guidelines it's nice to have in mind. 
 ##### PoC Implementation
 [WIP] [Code-repo](https://github.com/leonardopache/)
 
+________
 #### #graphql
+________
 #### #grpc
+
 ##### gRPC API
 https://piotrminkowski.com/2023/09/15/introduction-to-grpc-with-quarkus/
-
+________
 #### #websocket
 ##### Websocket API
 WIP https://hantsy.github.io/spring-reactive-sample/web/websocket.html
@@ -134,8 +137,8 @@ sequenceDiagram
 	- Can transfer big amount of data in multiples messages.
 ##### PoC Implementation
 [WIP] [Code-repo](https://github.com/leonardopache/)
+________
 #### #webhook
-
 _____
 ### <ins>OpenAPI / Swagger</ins>  
 ________

@@ -9,6 +9,8 @@
 > - [WIP] [Modeling](#modeling)
 > - [Useful information](#commands)
 
+WIP --> [Design Patterns in the Real World, an Analysis-Based Approach](https://learning.oreilly.com/videos/design-patterns-in/9781491935828/9781491935828-video226613/)
+
 ### <ins>Patterns</ins>  
 ________
 ##### #patterns

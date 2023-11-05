@@ -12,12 +12,12 @@
 	3. . OO Patterns
 	4. Integration Patterns
 	5. SOA
-	6. Event-Driven
+	6. [Event-Driven](Architectural-Patterns#event-driven)
 	7. Serverless
 	8. [Micro Services](Architectural-Patterns#microservices)
 	9. Big Data
 	10. Cloud Software-Defined
-	11. Microkernel
+	11. [Microkernel](Architectural-Patterns#micro-kernel)
 	12. Hexagonal
 3. [Design Principles](Design-Principles)
 	1. Coding Standards
