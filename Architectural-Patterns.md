@@ -6,7 +6,7 @@
 > - [Microservices](#microservices)
 > - [WIP] [Integration patterns](#integration-patterns)
 > - [Event-Driven](#event-driven)
-> - [WIP] [Serverless](#serverless)
+> - [Serverless](#serverless)
 > - [WIP] [Big Data](#big-data)
 > - [WIP] [Cloud software-defined](#cloud)
 > - [WIP] [Hexagonal](#hexagonal)

@@ -13,7 +13,7 @@
 	4. Integration Patterns
 	5. SOA
 	6. [Event-Driven](Architectural-Patterns#event-driven)
-	7. Serverless
+	7. [Serverless](Architectural-Patterns#serverless)
 	8. [Micro Services](Architectural-Patterns#microservices)
 	9. Big Data
 	10. Cloud Software-Defined
@@ -36,7 +36,7 @@
 	7. Loki
 	8. Promtail
 5. [API / Integration](API-Integration)
-	1. API Design Patterns
+	1. [API Design Patterns](API-Integration#api-patterns)
 	2. OpenAPI/Swagger
 6. WEB vs Mobile
 7. Data design
