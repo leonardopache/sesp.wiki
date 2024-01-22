@@ -35,6 +35,7 @@ Welcome to the sesp wiki!
 	2. NoSQL
 	3. Caching
 	4. Time Series
+	5. [Seeding](DB-Seeding)
 5. [Soft skills](Soft-skill)
 	1. Agile
 	2. Leadership
