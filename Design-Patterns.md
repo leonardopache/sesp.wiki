@@ -39,6 +39,7 @@ ________
 ________
 ##### #ddd
 
+https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/3bee4f54-fb06-49c9-96d9-7f3009da0fbb.xhtml
 #### _Knowledge sharing_  
 	[Definition] 
 

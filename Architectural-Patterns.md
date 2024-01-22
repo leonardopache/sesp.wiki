@@ -252,27 +252,57 @@ ________
 ________
 ##### #soa
 https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/45460494-ac40-47e3-9d76-731dd2a48e12.xhtml
-#### Libraries used
-```sh
-dependencies needed
-```
 
 #### _Knowledge sharing_  
-	[Definition] 
+SOA is an architectural style of services. It defines standards and ways to desing and develop a service. Service is the logical representation of repeatable business activities. At the end, SOA is essentially a collection of serices, and those services communicate with each other. Services are operations or functions well-defined, self-contained and independent of other service. 
+##### What is SOA
+ 
+- Life cycle
+	- Services are **discoverable** based a set of communication standards (WSDL/SOAP/REST)
+	- Design the service and **deliver** it in a proper way as model-driven business function-specific
+	- It's important the customers meet the ROI so the development and deployment could happen in an iterative and agile way
+	- Governance and feedback is important to achieve the ROI as soon as possible
+- Characteristics:
+	- Service interconnectivity
+	- Service standard interfaces and level agreements
+	- Event-driven and messaging 
+	- Flexible
+	- Evolution
+- Principles of SOA
+	- Service contract well defined
+	- Service interoperability (share information between the services)
+	- Service abstraction
+	- Service autonomy
+	- Service composability
+	- Service discoverability
+	- Service loose coupling
+	- Service reusability
+	- Service statelessness
+##### SOA design patterns
+- Service messaging => Service communication asynchronous, loose coupling implementation, best fit for concurrency
+- Message screening => Eliminate types of infection attacks, protect services from malicious content, service validate messages independent of client validation
+- Agnostic services
+- Atomic service transaction => rollback mechanism across message-based services, stateless principle
+- Authentication broker
+- Message origin authentication
+- Service façade
+- Multiple service contracts
+- Service callback
+- Event-driven messaging
+- Service refactor
+- Metadata centralization
 
-#### PoC Implementation
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
+##### SOA vs Microservices
 
-Examples to install / run / call:
-- Install 
-	`npm install`
-
+Ref:
+- ISBN-9781787287495
 _____
 ### <ins>Microservices</ins>  
 ________
 ##### #microservices
 
 Review this chapter and upgrade it https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/45854889-267b-45bb-b951-a54c22f5d850.xhtml
+
 #### _Knowledge sharing_  
  Microservices came to try to solve problems in keep the maintenance and upgrade of monolithic application when it size and complexity became a nightmare. To do this the idea is do the usage of multiple design patterns to split the application as [DDD](Design-Patterns#ddd) in multiples small application (*micro*) where can operate totally isolated to the other , it include that each *ms* has your own DB, and the communication is based on lightweight protocols (*services*). 
  
@@ -327,7 +357,7 @@ _____
 ### <ins>Event-Driven</ins>  
 ________
 ##### #event-driven
-
+Review this chapter to maybe add something https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/dd57ac86-dadf-486b-9ecd-068e1f8ffc59.xhtml
 #### _Knowledge sharing_  
 	Decoupled systems that run in response to events. 
 The event-driven pattern is a distributed asynchronous architecture pattern used to produce highly scalable applications. It can be used for small or large/complex applications. It is made up of highly decoupled event processing components that asynchronously receive and process events.
@@ -409,7 +439,6 @@ _____
 ### <ins>Serverless</ins>  
 ________
 ##### #serverless
-WIP https://martinfowler.com/articles/serverless.html
 #### _Knowledge sharing_  
 	Amazon released its Lambda serverless platform in 2014 but only 5 years late it became a hot topic and many organisations are working to include it in their IT solutions.
  
@@ -453,14 +482,25 @@ Pros/Cons:
 	- ***Workflow and Orchestrations:***  Cloud Composer based on Apache Airflow.
 	- ***Metrics and Monitoring:*** Stackdriver Monitoring or audit logging.
 
+- **Open source options:**
+	One point to take in consideration is that in these projects you have to deal with the computer infrastructure that is already provided and very well integrated in a proprietary vendor.
+	- [The Serverless Framework](https://www.serverless.com/framework/docs/) – Build applications on AWS Lambda and other next-gen cloud services. Also [Claudia](https://github.com/claudiajs/claudia) and [Zappa](https://github.com/zappa/Zappa) works in a similar way.
+	- [AWS SAM - Serverless Application Model](https://aws.amazon.com/serverless/sam/)
+	- [Apache OpenWhisk](https://openwhisk.apache.org/) - is an open source, distributed Serverless platform that executes functions (fx) in response to events at any scale. OpenWhisk manages the infrastructure, servers and scaling using Docker containers so you can focus on building amazing and efficient applications.
+	- [Fission](https://fission.io/) - is a framework for serverless functions on Kubernetes. Write short-lived functions in any language, and map them to HTTP requests (or other event triggers).
+	- [OpenFaaS®](https://github.com/openfaas/faas) - makes it easy for developers to deploy event-driven functions and microservices to Kubernetes without repetitive, boiler-plate coding. Package your code or an existing binary in an OCI-compatible image to get a highly scalable endpoint with auto-scaling and metrics.
+	- [CNCF Serverless WG](https://github.com/cncf/wg-serverless)- Cloud Native Computing Federation Serverless Working Group, what a name :) but there are some nice info there, [whitepaper](https://github.com/cncf/wg-serverless/blob/master/whitepapers/serverless-overview/cncf_serverless_whitepaper_v1.0.pdf)
+
 Ref:
 - ISBN:9781492074915
 - ISBN:9781492059882
+- https://martinfowler.com/articles/serverless.html
 _____
 ### <ins>Big Data</ins>  
 ________
 ##### #big-data
 https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/f7942d4d-0f3c-4aed-ac2c-42a61867d40b.xhtml
+
 #### Libraries used
 ```sh
 dependencies needed
@@ -555,6 +595,8 @@ _____
 ________
 ##### #cloud-native-arch-design
 
+https://learning.oreilly.com/library/view/architectural-patterns/9781787287495/ea7a81f1-7483-4865-8de3-b61675199994.xhtml
+https://learn.microsoft.com/en-us/azure/architecture/patterns/
 #### _Knowledge sharing_  
 	[Definition] 
 
