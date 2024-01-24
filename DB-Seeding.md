@@ -139,15 +139,167 @@ _____
 ________
 ##### #liquibase
 
-#### Libraries used
-```sh
-dependencies needed
-```
-
+![liquibase](https://www.liquibase.org/wp-content/themes/liquibase/assets/img/logo-org.svg)
 #### _Knowledge sharing_  
-	[Definition] 
+Tyring to solve the problem with db changes and how to migrate the changes across higher environment other tool: Liquibase is an open-source tool to manage/maintenance db schema changes. 
 
-#### PoC Implementation
+> Liquibase makes it easy for anyone involved in the application release process to:
+> - Eliminate errors and delays when releasing databases.
+> - Deploy and roll back changes for specific versions without needing to know what has already been deployed.
+> - Deploy database and application changes together so they always stay in sync.
+ *From [Liquibase.com](https://docs.liquibase.com/home.html)* 
+##### Using Liquibase
+It can be used in multiples ways because the product provide CLI application, Framework dependency, integration tools like Maven or Ant and also embeds into build tools like Jenkins and Azure DevOps. This variety try to provide 3 basic ways to deal with the db changes: 
+- Automatic deployment, using the dependency of Liquibase and the integration with the Framework (Spring) the execution is done during the application startup. 
+- Manual Deployment, with task's in Maven or Ant the updates can be trigger on demand in a build process. This also can be used to reduce downtime, the task will be run while the application still running.
+- Executing SQL, CLI and builder task's interfaces (mvn, ant) also provide an way to take much more care about is executed. updateSQL Monde will show the output of what was the update, this mode will show the SQL in the change log and the SQL to keep the DATABASECHANGELOG update, the person responsible to execute has to inspect and execute the SQL's. 
+These are not the only way, a combination of this possibilities can be used to give more flexibility depends on the environment. As multiple times mentioned, liquibase was created to SQL databases, where the structure of tables impact in the application data and keep track of the changes with application version is a big problem, but liquibase also can be used with NoSQL DB's, this is an extension provided by the community [liquibase with MongoDB](https://contribute.liquibase.com/extensions-integrations/directory/database-tutorials/mongodb/). 
+###### Information of Liquibase structure:
+- DATABASECHANGELOGLOCK it is one table to ensure that only ONE instance of liquibase runs at the time even for severals servers starting at same time. 
+- DATABASECHANGELOG it is the table where all executed changes is registered and this table is used to avoid rerun some scripts, define rollback point and all administration actions.
+#### Configuration
+###### CLI
+ - Start PostgreSQL on Docker:
+ - Install CLI 
+ - Configuration of CLI
+ - Create changeLog
+ - Validate - Update
+###### Maven Plugin 
+ - Start PostgreSQL on Docker:
+ - Create Java project
+ - Configuration of Maven dependencies
+ - Create changeLog
+ - Validate - Update
+###### R2DBC
+ - Start PostgreSQL on Docker:
+ - Create Spring boot Reactive project
+ - Configuration of Maven dependencies
+ - Create changeLog
+ - Validate - Update
+###### MongoDB / [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-mongo)
+ - Start MongoDB on Docker
+ ```sh
+docker run \
+    --name myMongoDb \
+    -p 17017:27017 \
+    -d mongo:latest
+```
+ - Create Spring boot project
+```xml
+...
+<!-- Springboot dependency -->
+<dependency>  
+    <groupId>org.springframework.boot</groupId>  
+    <artifactId>spring-boot-starter-data-mongodb</artifactId>  
+</dependency>
+...
+```
+ - Configuration of Maven dependencies
+```xml
+<liquibase-mongo-ext.version>4.24.0</liquibase-mongo-ext.version>
+...
+<!-- LIQUIBASE -->  
+<dependency>  
+    <groupId>org.liquibase.ext</groupId>  
+    <artifactId>liquibase-mongodb</artifactId>  
+    <version>${liquibase-mongo-ext.version}</version>  
+    <exclusions>
+	    <exclusion>            
+		    <groupId>org.liquibase</groupId>  
+            <artifactId>liquibase-core</artifactId>  
+        </exclusion>
+    </exclusions>
+</dependency>  
+<dependency>  
+    <groupId>org.liquibase</groupId>  
+    <artifactId>liquibase-core</artifactId>  
+    <version>${liquibase-mongo-ext.version}</version>  
+</dependency>
+...
+``` 
+ - Create changeLog
+  resources/db-json/master.json
+```json
+{  
+  "databaseChangeLog": [  
+    {  
+      "include": {  
+        "file": "db-json/00_initial-data.json"  
+      }  
+    }  
+  ]  
+}
+```
+  resources/db-json/00_initial-data.json
+```json
+{  
+  "databaseChangeLog": [  
+    {  
+      "changeSet": {  
+        "id": "insert-customers",  
+        "author": "marquesle",  
+        "comment": "Insert base customer",  
+        "changes": [  
+          {  
+            "insertMany": {  
+              "collectionName": "customers",  
+              "documents": {  
+                "$rawJson": [  
+                  {  
+                    "name": "Akito"  
+                  },  
+                  {  
+                    "name": "Otika"  
+                  }  
+                ]  
+              }  
+            }  
+          }  
+        ]  
+      }  
+    }
+  ]  
+}
+```
+ - Update on Startup
+```Java
+@Configuration  
+@Slf4j  
+public class LiquibaseMongoDBConfig {  
+    @Value("${spring.data.mongodb.uri}")  //mongodb://localhost:17017/liquibase-db
+    private String connectionUrl;  
+  
+	@Value("${changeLogFile}")  //db-json/master.json
+    private String changeLogFile;  
+  
+    /** Execute the update when start the application. **/    
+    @Bean  
+    public CommandResults liquibaseUpdate() {  
+        try {  
+            return new CommandScope("update")  
+				.addArgumentValue(UpdateCommandStep.CHANGELOG_FILE_ARG, changeLogFile)  
+				.addArgumentValue(DbUrlConnectionCommandStep.URL_ARG, connectionUrl)  
+				.execute();  
+        } catch (LiquibaseException e) {  
+            log.error("error running liquibase {}", e.getMessage());  
+            throw new RuntimeException(e);
+        }  
+    }  
+}
+```
+- Resources structure:
+```sh
+├── pom.xml
+└── src
+    └── main
+       └── resources
+           ├── application.properties
+           └── db-json
+               ├── 00_initial-data.json
+               └── master.json
+
+
+```
 ##### [WIP] [Code-repo](https://github.com/leonardopache/)
 
 Examples to install / run / call:
