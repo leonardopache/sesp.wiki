@@ -1,7 +1,6 @@
 > [!NOTE] Tools that provide a solution to manager and version the DB schema changes and data seed into different environments. 
 > - [ ] [Mongock](#mongock)
 > - [ ] [Liquibase](#liquibase)
-> - [ ] [Useful information](#commands)
 
 ##### What is the problem to solve? 
 Imagine a team working in a single microservice, this team is working in an agile environment to delivery incremental parts of the application. This simple microservices has one table where the customer information will be stored and for the next four sprints new fields and relations will be added to the database. So how to keep the db changes related with the code changes? The easy way: The developer responsible for implement the functionality that changes the db schema provide a script file with the changes and before deploy apply this script into the environment. But if he doesn't have access to higher environments to execute the script? or If the team wants to remove the user actions during a deployment? Here is where these tools (Mongock or Liquibase or Flyway) can help.
@@ -300,14 +299,4 @@ public class LiquibaseMongoDBConfig {
 
 
 ```
-##### [WIP] [Code-repo](https://github.com/leonardopache/)
-
-Examples to install / run / call:
-- Install 
-	`npm install`
-
-_____
-### <ins>Useful commands</ins>
 ____
-##### #commands 
-
