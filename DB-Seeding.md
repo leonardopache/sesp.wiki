@@ -169,12 +169,112 @@ These are not the only way, a combination of this possibilities can be used to g
  - Configuration of Maven dependencies
  - Create changeLog
  - Validate - Update
-###### R2DBC
+###### R2DBC or JDBC [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-postgres-r2dbc)
  - Start PostgreSQL on Docker:
+```sh
+docker run \
+    --name myPostgresDb \
+    -p 5455:5432 \
+    -e POSTGRES_USER=postgresUser \
+    -e POSTGRES_PASSWORD=postgresPW \
+    -e POSTGRES_DB=postgresDB \
+    -d postgres
+```
  - Create Spring boot Reactive project
+```xml
+<dependency>  
+   <groupId>org.springframework.boot</groupId>  
+   <artifactId>spring-boot-starter-data-r2dbc</artifactId>  
+</dependency>
+<dependency>  
+   <groupId>org.postgresql</groupId>  
+   <artifactId>r2dbc-postgresql</artifactId>  
+</dependency>
+```
  - Configuration of Maven dependencies
+```xml
+<!-- LIQUIBASE -->  
+<dependency>  
+   <groupId>org.liquibase</groupId>  
+   <artifactId>liquibase-core</artifactId>  
+   <version>4.18.0</version>  
+</dependency>  
+<dependency>  
+   <groupId>org.postgresql</groupId>  
+   <artifactId>postgresql</artifactId>  
+</dependency>
+```
  - Create changeLog
- - Validate - Update
+resources/db/master.xml
+```xml
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"  
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">  
+  
+    <include file="initial-structure.xml" relativeToChangelogFile="true" context="schema"/>  
+    <include file="initial-data.xml" relativeToChangelogFile="true" context="data"/>  
+</databaseChangeLog>
+```
+  resources/db/initial-structure.xml
+```xml
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"  
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">  
+    <changeSet author="leo" id="create-table-samples">  
+        <createTable tableName="samples">  
+            <column name="id" type="UUID" defaultOnNull="true" defaultValue="gen_random_uuid()">  
+                <constraints primaryKey="true" primaryKeyName="sample_pkey"/>  
+            </column>            
+            <column name="name" type="VARCHAR(255)"/>  
+            <column name="status" type="VARCHAR(255)"/>  
+        </createTable>    
+	</changeSet>
+</databaseChangeLog>
+```
+  resources/db/initial-data.xml
+```xml
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"  
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">  
+    <changeSet author="myself" id="insert-samples">  
+        <insert tableName="samples">  
+            <column name="name" value="Neo"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>        
+        <insert tableName="samples">  
+            <column name="name" value="Trinity"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>        
+        <insert tableName="samples">  
+            <column name="name" value="Morpheus"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>    
+	</changeSet>  
+</databaseChangeLog>
+```
+ - Update on Startup
+```Java
+//Spring will take care of it with this properties in the application.properties
+//#Liquibase  
+spring.liquibase.change-log=classpath:db/master.xml  
+spring.liquibase.url=jdbc:postgresql://localhost:5455/postgresDB  
+spring.liquibase.user=postgresUser  
+spring.liquibase.password=postgresPW  
+```
+- Resources structure:
+```sh
+├── pom.xml
+└── src
+    └── main
+       └── resources
+           ├── application.properties
+           └── db
+               ├── initial-data.xml
+               ├── initial-structure.xml
+               └── master.xml
+
+
+```
 ###### MongoDB / [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-mongo)
  - Start MongoDB on Docker
  ```sh
