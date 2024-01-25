@@ -246,6 +246,7 @@ liquibase history
 | 6177756536    | 1/25/24, 11:15 AM | create-db.xml  | leo              | create-table-samples |     |
 +---------------+-------------------+----------------+------------------+----------------------+-----+
 ```
+---
 ###### Maven Plugin [code-repo](https://github.com/leonardopache/jvm_based/tree/master/mvn-liquibase-plugin)
  - Start PostgreSQL on Docker:
 ```sh
@@ -268,34 +269,34 @@ java -cp target/mvn-liquibase-plugin-1.0-SNAPSHOT.jar com.test.liquibase.App
  - Configuration of Maven dependencies
 ```xml
 <properties>
-	<liquibase-maven-plugin.version>4.25.1</liquibase-maven-plugin.version>  
-	<org.postgres.version>42.6.0</org.postgres.version>
+    <liquibase-maven-plugin.version>4.25.1</liquibase-maven-plugin.version>
+    <org.postgres.version>42.6.0</org.postgres.version>
 </properties>
 
-<!-- LIQUIBASE using manual maven command -->  
-<plugin>  
-    <groupId>org.liquibase</groupId>  
-    <artifactId>liquibase-maven-plugin</artifactId>  
-    <version>${liquibase-maven-plugin.version}</version>  
-    <configuration>
-            <propertyFile>liquibase.properties</propertyFile>  
-    </configuration>
-        <executions>
-		    <!-- Execute validation during the process-resources maven phase -->
-			<execution>
-				<phase>process-resources</phase>  
-	            <goals>
-					<goal>validate</goal>  
-	            </goals>
-			</execution>
-		</executions>
-		<dependencies>
-			<dependency>
-				<groupId>org.postgresql</groupId>  
-	            <artifactId>postgresql</artifactId>  
-	            <version>${org.postgres.version}</version>  
-	        </dependency>
-		</dependencies>
+<!-- LIQUIBASE using manual maven command -->
+<plugin>
+<groupId>org.liquibase</groupId>
+<artifactId>liquibase-maven-plugin</artifactId>
+<version>${liquibase-maven-plugin.version}</version>
+<configuration>
+    <propertyFile>liquibase.properties</propertyFile>
+</configuration>
+<executions>
+    <!-- Execute validation during the process-resources maven phase -->
+    <execution>
+        <phase>process-resources</phase>
+        <goals>
+            <goal>validate</goal>
+        </goals>
+    </execution>
+</executions>
+<dependencies>
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>${org.postgres.version}</version>
+    </dependency>
+</dependencies>
 </plugin>
 ```
  - Create changeLog
@@ -317,6 +318,19 @@ mvn clean install
 # update manual with maven
 mvn liquibase:update
 ```
+- Resources structure:
+```
+├── pom.xml
+└── src
+    └── main
+        └── resources
+            ├── db
+            │   ├── initial-data.xml
+            │   ├── initial-structure.xml
+            │   └── master.xml
+            └── liquibase.properties
+```
+---
 ###### R2DBC or JDBC [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-postgres-r2dbc)
  - Start PostgreSQL on Docker:
 ```sh
@@ -520,7 +534,7 @@ public class LiquibaseMongoDBConfig {
 	@Value("${changeLogFile}")  //db-json/master.json
     private String changeLogFile;  
   
-    /** Execute the update when start the application. **/    
+    /** Execute the update when start the application. > v.4.21 **/    
     @Bean  
     public CommandResults liquibaseUpdate() {  
         try {  
