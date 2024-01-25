@@ -156,19 +156,167 @@ These are not the only way, a combination of this possibilities can be used to g
 ###### Information of Liquibase structure:
 - DATABASECHANGELOGLOCK it is one table to ensure that only ONE instance of liquibase runs at the time even for severals servers starting at same time. 
 - DATABASECHANGELOG it is the table where all executed changes is registered and this table is used to avoid rerun some scripts, define rollback point and all administration actions.
+###### More information:
+- [Liquibase university](https://learn.liquibase.com/)
+- [Liquibase docs](https://docs.liquibase.com/start/home.html)
+- [commands](https://docs.liquibase.com/commands/home.html)
 #### Configuration
 ###### CLI
  - Start PostgreSQL on Docker:
+```sh
+docker run \
+    --name myPostgresDb \
+    -p 5455:5432 \
+    -e POSTGRES_USER=postgresUser \
+    -e POSTGRES_PASSWORD=postgresPW \
+    -e POSTGRES_DB=postgresDB \
+    -d postgres
+```
  - Install CLI 
+```sh
+brew install liquibase
+#verify version
+liquibase --version
+```
  - Configuration of CLI
+```sh
+#For testin is possible to start H2DB in memory 
+liquibase init start-h2
+#For real DB create a liquibase.properties with init project and follow the interactive mode.
+liquibase init project 
+# Setup new liquibase.properties, flowfile, and sample changelog? Enter (Y)es with defaults, yes with (C)ustomization, or (N)o. [Y]:
+# Enter a relative path to desired project directory [./]:
+# Enter name for defaults file to be created or (s)kip [liquibase.properties]:
+# Enter the JDBC url without username or password to be used (What is a JDBC url? <url>) [jdbc:h2:tcp://localhost:9090/mem:dev]:
+# Enter username to connect to JDBC url [dbuser]:
+# Enter password to connect to JDBC url [letmein]:
+# Setting up new Liquibase project in ....
+```
  - Create changeLog
+./create-db.xml
+```xml
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"  
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">  
+    <changeSet author="leo" id="create-table-samples">  
+        <createTable tableName="samples">  
+            <column name="id" type="UUID" defaultOnNull="true" defaultValue="gen_random_uuid()">  
+                <constraints primaryKey="true" primaryKeyName="sample_pkey"/>  
+            </column>            
+            <column name="name" type="VARCHAR(255)"/>  
+            <column name="status" type="VARCHAR(255)"/>  
+        </createTable>    
+	</changeSet>
+</databaseChangeLog>
+```
+  ./init-data.xml
+```xml
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"  
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">  
+    <changeSet author="myself" id="insert-samples">  
+        <insert tableName="samples">  
+            <column name="name" value="Neo"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>        
+        <insert tableName="samples">  
+            <column name="name" value="Trinity"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>        
+        <insert tableName="samples">  
+            <column name="name" value="Morpheus"/>  
+            <column name="status" value="ACTIVE"/>  
+        </insert>    
+	</changeSet>  
+</databaseChangeLog>
+```
  - Validate - Update
-###### Maven Plugin 
+```sh
+# Validate command
+liquibase validate --changelog-file=create-db.xml
+
+# Update command 
+liquibase update --changelog-file=create-db.xml
+
+# to show history of changes applied
+liquibase history
++---------------+-------------------+----------------+------------------+----------------------+-----+
+| Deployment ID | Update Date       | Changelog Path | Changeset Author | Changeset ID         | Tag |
++---------------+-------------------+----------------+------------------+----------------------+-----+
+| 6177756536    | 1/25/24, 11:15 AM | create-db.xml  | leo              | create-table-samples |     |
++---------------+-------------------+----------------+------------------+----------------------+-----+
+```
+###### Maven Plugin [code-repo](https://github.com/leonardopache/jvm_based/tree/master/mvn-liquibase-plugin)
  - Start PostgreSQL on Docker:
+```sh
+docker run \
+    --name myPostgresDb \
+    -p 5455:5432 \
+    -e POSTGRES_USER=postgresUser \
+    -e POSTGRES_PASSWORD=postgresPW \
+    -e POSTGRES_DB=postgresDB \
+    -d postgres
+```
  - Create Java project
+```sh
+mvn archetype:generate -DgroupId=com.test.liquibase -DartifactId=mvn-liquibase-plugin -DarchetypeArtifactId=maven-archetype-quickstart
+cd mvn-liquibase-plugin
+mvn clean install -U
+java -cp target/mvn-liquibase-plugin-1.0-SNAPSHOT.jar com.test.liquibase.App
+# Hello World!
+```
  - Configuration of Maven dependencies
+```xml
+<properties>
+	<liquibase-maven-plugin.version>4.25.1</liquibase-maven-plugin.version>  
+	<org.postgres.version>42.6.0</org.postgres.version>
+</properties>
+
+<!-- LIQUIBASE using manual maven command -->  
+<plugin>  
+    <groupId>org.liquibase</groupId>  
+    <artifactId>liquibase-maven-plugin</artifactId>  
+    <version>${liquibase-maven-plugin.version}</version>  
+    <configuration>
+            <propertyFile>liquibase.properties</propertyFile>  
+    </configuration>
+        <executions>
+		    <!-- Execute validation during the process-resources maven phase -->
+			<execution>
+				<phase>process-resources</phase>  
+	            <goals>
+					<goal>validate</goal>  
+	            </goals>
+			</execution>
+		</executions>
+		<dependencies>
+			<dependency>
+				<groupId>org.postgresql</groupId>  
+	            <artifactId>postgresql</artifactId>  
+	            <version>${org.postgres.version}</version>  
+	        </dependency>
+		</dependencies>
+</plugin>
+```
  - Create changeLog
+```sh
+# Create the xml files with the changeSet 
+# Configure liquibase.properties into resource folder with:
+
+#liquibase.properties
+changeLogFile=db/master.xml  
+url=jdbc:postgresql://localhost:5455/postgresDB  
+username=  
+password=
+```
  - Validate - Update
+```sh
+# validation during the maven install
+mvn clean install
+
+# update manual with maven
+mvn liquibase:update
+```
 ###### R2DBC or JDBC [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-postgres-r2dbc)
  - Start PostgreSQL on Docker:
 ```sh
@@ -276,6 +424,7 @@ spring.liquibase.password=postgresPW
 
 ```
 ###### MongoDB / [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-mongo)
+More examples on [liquibase-mongodb](https://github.com/liquibase/liquibase-mongodb) 
  - Start MongoDB on Docker
  ```sh
 docker run \
