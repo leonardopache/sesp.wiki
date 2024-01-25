@@ -437,6 +437,7 @@ spring.liquibase.password=postgresPW
 
 
 ```
+---
 ###### MongoDB / [code-repo](https://github.com/leonardopache/jvm_based/tree/master/springboot/_reactive/liquibase-mongo)
 More examples on [liquibase-mongodb](https://github.com/liquibase/liquibase-mongodb) 
  - Start MongoDB on Docker
@@ -462,20 +463,20 @@ docker run \
 ...
 <!-- LIQUIBASE -->  
 <dependency>  
-    <groupId>org.liquibase.ext</groupId>  
-    <artifactId>liquibase-mongodb</artifactId>  
-    <version>${liquibase-mongo-ext.version}</version>  
-    <exclusions>
-	    <exclusion>            
-		    <groupId>org.liquibase</groupId>  
-            <artifactId>liquibase-core</artifactId>  
-        </exclusion>
-    </exclusions>
-</dependency>  
-<dependency>  
-    <groupId>org.liquibase</groupId>  
-    <artifactId>liquibase-core</artifactId>  
-    <version>${liquibase-mongo-ext.version}</version>  
+	<groupId>org.liquibase.ext</groupId>  
+	<artifactId>liquibase-mongodb</artifactId>  
+	<version>${liquibase-mongo-ext.version}</version>  
+	<exclusions>
+		<exclusion>
+			<groupId>org.liquibase</groupId>
+			<artifactId>liquibase-core</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+<dependency>
+	<groupId>org.liquibase</groupId>  
+	<artifactId>liquibase-core</artifactId>  
+	<version>${liquibase-mongo-ext.version}</version>  
 </dependency>
 ...
 ``` 
