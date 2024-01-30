@@ -16,7 +16,7 @@ Welcome to the sesp wiki!
 	1. [Design Patterns](Design-Patterns)
 	2. [Architectural Patterns](Architectural-Patterns)
 	3. [Design Principles](Design-Principles)
-	4. Observability and Monitoring
+	4. [Observability and Monitoring](Observability-Monitoring)
 	5. [API / Integration](API-Integration)
 	6. WEB vs Mobile
 	7. Data design

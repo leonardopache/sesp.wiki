@@ -2,21 +2,23 @@
 > - [ ] [Mongock](#mongock)
 > - [ ] [Liquibase](#liquibase)
 
-##### What is the problem to solve? 
-Imagine a team working in a single microservice, this team is working in an agile environment to delivery incremental parts of the application. This simple microservices has one table where the customer information will be stored and for the next four sprints new fields and relations will be added to the database. So how to keep the db changes related with the code changes? The easy way: The developer responsible for implement the functionality that changes the db schema provide a script file with the changes and before deploy apply this script into the environment. But if he doesn't have access to higher environments to execute the script? or If the team wants to remove the user actions during a deployment? Here is where these tools (Mongock or Liquibase or Flyway) can help.
-
+##### What's the challenge we're tackling here?
+Imagine a team working on a single microservice. This team operates in an agile environment, delivering incremental parts of the application. This simple microservice has one table where customer information will be stored, and for the next four sprints, new fields and relations will be added to the database. So, how can the team keep the database changes related to the code changes?
+The straightforward approach is for the developer responsible for implementing the functionality that changes the database schema to provide a script file with the changes. Before deployment, this script is applied to the environment. However, what if the developer doesn't have access to higher environments to execute the script? Or if the team wants to eliminate user actions during deployment? This is where tools like Mongock, Liquibase, or Flyway can be helpful.
 ### <ins>Mongock</ins>  
 ________
 ##### #mongock
 ![mongock-img](https://docs.mongock.io/images/mongock-logo-with-title.jpg)
 #### _Knowledge sharing_  
-From [Mongock page](https://docs.mongock.io/): "Is a Java based migration tool. It allows developers to execute safer migrations during the Application deployment process as code and data changes are shipped together. It was originally designed for MongoDB data migrations and is evolving to provide a wider suite of database compatibility." 
-As the creator description a couple of points to take in consideration: 
+From the [Mongock page](https://docs.mongock.io/): "Mongock is a Java-based migration tool that empowers developers to execute safer migrations during the application deployment process, seamlessly integrating code and data changes. Initially crafted for MongoDB data migrations, it continues to evolve, aiming to offer a broader range of database compatibility."
+As described by the creator, a few key points deserve attention:
 - It is a migration tool, it's more to migrate and manage on runtime;
-- Was designed for MongoDB, so has higher compatibility with NoSQL db;
-- Execute the migration during the deployment, for my experience it could during the application startup;
-- It is Java based; 
-When using this tool I really felt like this tool is for implement migration data from A to B and not manage the DB changes, what is complete acceptable as it's for NoSQL and the db structure is complete different then SQL, document aren't tables. It's complete fine to use only for seed some relevant data. Als it has a great support working with Spring. The negative point for mongoDB reactive the configuration is a little more complex. 
+- Was designed for MongoDB, so has higher compatibility with NoSQL databases;
+- Executes migrations during deployment, with personal experience suggesting it could even happen during application startup.
+- Built on Java.
+
+Upon using this tool, I found its forte to lie in efficiently implementing data migration from A to B, rather than managing overall database changes. This is entirely acceptable, especially considering its focus on NoSQL, where the database structure differs significantly from SQL (documents, not tables). It works exceptionally well for seeding relevant data and enjoys robust support when integrated with Spring. One minor drawback I observed is that configuring MongoDB in a reactive manner can be a bit more complex.
+
 ![tech-overview](https://docs.mongock.io/images/technical-overview-diagram-User%20HLD.jpg)
 #### PoC SpringBoot + MongoDB (no reactive)
 Springboot with `spring-boot-starter-data-mongodb` dependency. 
@@ -140,26 +142,25 @@ ________
 
 ![liquibase](https://www.liquibase.org/wp-content/themes/liquibase/assets/img/logo-org.svg)
 #### _Knowledge sharing_  
-Tyring to solve the problem with db changes and how to migrate the changes across higher environment other tool: Liquibase is an open-source tool to manage/maintenance db schema changes. 
-
-> Liquibase makes it easy for anyone involved in the application release process to:
-> - Eliminate errors and delays when releasing databases.
-> - Deploy and roll back changes for specific versions without needing to know what has already been deployed.
-> - Deploy database and application changes together so they always stay in sync.
- *From [Liquibase.com](https://docs.liquibase.com/home.html)* 
-##### Using Liquibase
-It can be used in multiples ways because the product provide CLI application, Framework dependency, integration tools like Maven or Ant and also embeds into build tools like Jenkins and Azure DevOps. This variety try to provide 3 basic ways to deal with the db changes: 
+Addressing the Database Changes Challenge: A Liquibase Perspective.
+In the realm of solving the problems with database changes and seamless migration across higher environments, Liquibase emerges as an open-source options.
+According to [Liquibase.com](https://docs.liquibase.com/home.html), Liquibase serves as a versatile tool, providing a streamlined approach for those engaged in the application release process. Its key objectives are to eliminate errors and delays during database releases, facilitate the deployment and rollback of changes for specific versions without requiring intricate knowledge of past deployments, and ensure that database and application changes are perpetually synchronized.
+##### Utilizing Liquibase
+Liquibase's has flexibility through its multiple methods. It offers a CLI application, Framework dependencies, and integrates seamlessly with tools like Maven or Ant. It can also embed into popular build tools like Jenkins and Azure DevOps. The goal is to cater to diverse needs, presenting three fundamental ways to handle database changes:
 - Automatic deployment, using the dependency of Liquibase and the integration with the Framework (Spring) the execution is done during the application startup. 
 - Manual Deployment, with task's in Maven or Ant the updates can be trigger on demand in a build process. This also can be used to reduce downtime, the task will be run while the application still running.
 - Executing SQL, CLI and builder task's interfaces (mvn, ant) also provide an way to take much more care about is executed. updateSQL Monde will show the output of what was the update, this mode will show the SQL in the change log and the SQL to keep the DATABASECHANGELOG update, the person responsible to execute has to inspect and execute the SQL's. 
-These are not the only way, a combination of this possibilities can be used to give more flexibility depends on the environment. As multiple times mentioned, liquibase was created to SQL databases, where the structure of tables impact in the application data and keep track of the changes with application version is a big problem, but liquibase also can be used with NoSQL DB's, this is an extension provided by the community [liquibase with MongoDB](https://contribute.liquibase.com/extensions-integrations/directory/database-tutorials/mongodb/). 
-###### Information of Liquibase structure:
-- DATABASECHANGELOGLOCK it is one table to ensure that only ONE instance of liquibase runs at the time even for severals servers starting at same time. 
-- DATABASECHANGELOG it is the table where all executed changes is registered and this table is used to avoid rerun some scripts, define rollback point and all administration actions.
-###### More information:
-- [Liquibase university](https://learn.liquibase.com/)
-- [Liquibase docs](https://docs.liquibase.com/start/home.html)
-- [commands](https://docs.liquibase.com/commands/home.html)
+These methods can be combined based on unique environmental needs. Originally tailored for SQL databases, Liquibase has evolved to support NoSQL, evident in the [MongoDB extension](https://contribute.liquibase.com/extensions-integrations/directory/database-tutorials/mongodb/).
+###### Insights into Liquibase Structure
+For those delving deeper into Liquibase's inner workings, two critical components are worth noting:
+- **DATABASECHANGELOGLOCK:** This table ensures that only one instance of Liquibase runs at a time, even when several servers start simultaneously.    
+- **DATABASECHANGELOG:** This table records all executed changes, acting as a safeguard against script reruns. It also aids in defining rollback points and facilitates various administrative actions.
+
+######  Additional Resources
+For those eager to master the art of Liquibase, there are abundant resources available:
+- [Liquibase University](https://learn.liquibase.com/): Dive into comprehensive courses.
+- [Liquibase Docs](https://docs.liquibase.com/start/home.html): Explore detailed documentation.
+- [Commands](https://docs.liquibase.com/commands/home.html): Get acquainted with the plethora of commands at your disposal.
 #### Configuration
 ###### CLI
  - Start PostgreSQL on Docker:
