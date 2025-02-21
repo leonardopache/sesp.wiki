@@ -419,7 +419,7 @@ rate(disk_free_bytes{instance="your-instance-label"}[$__rate_interval])
 
 
 ____
-#### Not part of LGTM nether ELK but very important and suitable in both stack
+#### Not part of LGTM neither ELK but very important and suitable in both stack
 ##### Prometheus
 Prometheus is an open-source, metrics-based monitoring system that focuses on addressing issues within the metrics space only. It is primarily written in Go, this data model is identified by time series and unordered set of key-value pairs called labels. 
 The PromQL query language facilitates aggregation across these labels, allowing the definition of alerts and it's also the language used for graphing the data.
