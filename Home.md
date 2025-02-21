@@ -1,4 +1,4 @@
-Welcome to the sesp wiki!
+Welcome to the s.e.s.p. wiki!
 
 1. [Program Languages](Program-Languages) *(Implementation of multiples patterns)*
 	1. Algorithms
