@@ -24,19 +24,20 @@ Welcome to the sesp wiki!
 	9. App/ Solution/ Enterprise Arch.
 	10. Quality
 3. Cloud
-	1. AWS
-	2. GCP
-	3. CloudFoundry
-	4. STACKIT
-	5. Containers
-	6. ARM
-4. Data
+	1. [Cloud environments](Cloud-environments)
+	2. AWS
+	3. GCP
+	4. CloudFoundry
+	5. STACKIT
+	6. Containers
+	7. ARM
+5. [Data](Data)
 	1. SQL
 	2. NoSQL
 	3. Caching
 	4. Time Series
 	5. [Seeding](DB-Seeding)
-5. [Soft skills](Soft-skill)
+6. [Soft skills](Soft-skill)
 	1. Agile
 	2. Leadership
 	3. Technical Decision
