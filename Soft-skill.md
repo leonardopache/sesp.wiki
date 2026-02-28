@@ -1,5 +1,8 @@
-1. Agile
-2. Leadership
-3. Technical Decision
-4. Business
-5. [Engineering life](Engineering-life)
+## [Home](Home)
+
+### Soft skills
+- [Agile](Agile)
+- [Leadership](Leadership)
+- [Technical Decision](Technical-Decision)
+- [Business](Business)
+- [Engineering life](Engineering-life)

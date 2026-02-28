@@ -1,3 +1,7 @@
+## [Home](Home)
+## [Program Languages](Program-Languages)
+## [Interpreted](Interpreted)
+
 > [!NOTE] PoC for React framework 
 > - [CSS Architecture](#css-architecture)
 > - [Modular Architecture](#modular-architecture)

@@ -1,3 +1,6 @@
+## [Home](Home)
+## [System Design](System-Design)
+
 > [!NOTE] short description and summary 
 > - [Quality attributes](#quality-attributes)
 > - [Client/Server Multi-tier](#multi-tier)
@@ -615,4 +618,3 @@ _____
 ### <ins>placeholder</ins>
 
 ##### #placeholder 
-

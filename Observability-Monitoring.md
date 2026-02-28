@@ -1,3 +1,6 @@
+## [Home](Home)
+## [System Design](System-Design)
+
 > [!NOTE] short description and summary 
 > - [ ] [The path of Observability and Monitoring](#observability-and-monitoring)
 > - [ ] Tools involved in Monitoring

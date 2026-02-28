@@ -1,3 +1,6 @@
+## [Home](Home)
+## [System Design](System-Design)
+
 > [!NOTE] short description and summary 
 > - [WIP] [Coding Standards](#coding-standards)
 > - [WIP] [Interactive Development](#interactive-development)
@@ -132,4 +135,3 @@ _____
 ### <ins>Useful commands</ins>
 ____
 ##### #commands 
-

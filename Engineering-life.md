@@ -1,3 +1,6 @@
+## [Home](Home)
+## [Soft skills](Soft-skill)
+
 > [!INFO] Notes, tips, little insides from the books related to career and engineers
 >  - [Engineer's  Survival Guide](#eng-surv-guide)
 >  - [The Staff Engineer's  Path](#eng-staff-path)

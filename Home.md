@@ -1,45 +1,51 @@
 Welcome to the s.e.s.p. wiki!
 
-1. [Program Languages](Program-Languages) *(Implementation of multiples patterns)*
-	1. Algorithms
-	2. JVM Based
-	3. Interpreted
-		1. Js
-		2. [NodeJs](Nodejs)
-		3. [React](React)
-		5. Vue
-		6. Python
-	4. Compiled
-	5. Native Images
-	6. [Reactive Program](Reactive-Program)
-2. [System Design](System-Design) *(Conceptual definition of system design)*
-	1. [Design Patterns](Design-Patterns)
-	2. [Architectural Patterns](Architectural-Patterns)
-	3. [Design Principles](Design-Principles)
-	4. [Observability and Monitoring](Observability-Monitoring)
-	5. [API / Integration](API-Integration)
-	6. WEB vs Mobile
-	7. Data design
-	8. [Security](Security)
-	9. App/ Solution/ Enterprise Arch.
-	10. Quality
-3. Cloud
-	1. [Cloud environments](Cloud-environments)
-	2. AWS
-	3. GCP
-	4. CloudFoundry
-	5. STACKIT
-	6. Containers
-	7. ARM
-5. [Data](Data)
-	1. SQL
-	2. NoSQL
-	3. Caching
-	4. Time Series
-	5. [Seeding](DB-Seeding)
-6. [Soft skills](Soft-skill)
-	1. Agile
-	2. Leadership
-	3. Technical Decision
-	4. Business
-	5. [Engineering life](Engineering-life)
+## Knowledge Map
+
+### [Program Languages](Program-Languages)
+- [Algorithms](Algorithms)
+- [JVM Based](JVM-Based)
+- [Interpreted](Interpreted)
+  - [Java Script](JavaScript)
+  - [NodeJs](Nodejs)
+  - [React](React)
+  - [Vue](Vue)
+  - [Python](Python)
+- [Compiled](Compiled)
+- [Native Images](Native-Images)
+- [Reactive Program](Reactive-Program)
+
+### [System Design](System-Design)
+- [Design Patterns](Design-Patterns)
+- [Architectural Patterns](Architectural-Patterns)
+- [Design Principles](Design-Principles)
+- [Observability and Monitoring](Observability-Monitoring)
+- [API / Integration](API-Integration)
+- [Web vs Mobile](Web-vs-Mobile)
+- [Data Design](Data-design)
+- [Security](Security)
+- [App / Solution / Enterprise Architecture](App-Solution-Enterprise-Architecture)
+- [Quality](Quality)
+
+### [Cloud](Cloud)
+- [Cloud environments](Cloud-environments)
+- [AWS](AWS)
+- [GCP](GCP)
+- [CloudFoundry](CloudFoundry)
+- [STACKIT](STACKIT)
+- [Containers](Containers)
+- [ARM](ARM)
+
+### [Data](Data)
+- [SQL](SQL)
+- [NoSQL](NoSQL)
+- [Caching](Caching)
+- [Time Series](Time-Series)
+- [Seeding](DB-Seeding)
+
+### [Soft skills](Soft-skill)
+- [Agile](Agile)
+- [Leadership](Leadership)
+- [Technical Decision](Technical-Decision)
+- [Business](Business)
+- [Engineering life](Engineering-life)

@@ -1,3 +1,6 @@
+## [Home](Home)
+## [Cloud](Cloud)
+
 > [!NOTE] short description and summary 
 > - [ ] [LabelOne](#linkone)
 > - [ ] [Useful information](#commands)

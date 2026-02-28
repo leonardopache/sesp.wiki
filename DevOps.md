@@ -1,3 +1,5 @@
+## [Home](Home)
+
 Um abordagem baseada em capacidades técnicas, de processo e culturais que impulsionam uma maior entrega de software e  desempenho organizacional, melhorando a colaboração entre times de desenvolvimento, segurança, qualidade e infraestrutura.
 ##### Caminhos DevOps
 - 1 permite fluxo rapido de trabalho da esquerda para direita, de desenvolvimento para Operaçoes para cliente.
@@ -138,4 +140,3 @@ Processo de engenharia do caos (netflix chaosmonkey):
 2. Consciente
 3. Gerenciado
 4. Quantitativamente Gerenciado
-

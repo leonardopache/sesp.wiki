@@ -1,3 +1,6 @@
+## [Home](Home)
+## [System Design](System-Design)
+
 > [!NOTE] short description and summary 
 > - [WIP] [DDD](#ddd)
 > - [WIP] [Test Patterns](#test-pattern)
@@ -217,4 +220,3 @@ _____
 ### <ins>Useful information</ins>
 ____
 ##### #commands 
-
